@@ -1,0 +1,10 @@
+{"role": "user", "text": "Hi, I need to book a table for four on Friday at 8."}
+{"role": "user", "text": "Actually make that five people, and 8:30.", "interrupt_after_ms": 600}
+{"role": "user", "text": "Can you repeat the time back to me?"}
+{"role": "user", "text": "Great, the name is Nguyễn, N-G-U-Y-E-N. Thanks."}
+{"role": "user", "text": "My invoice INV-2026-00417 shows a charge of 40 dollars and 70 cents but I only used 2 GPU hours."}
+{"role": "user", "text": "Wait, sorry, go on.", "interrupt_after_ms": 400}
+{"role": "user", "text": "What's the refund amount and when will it reach account ending 4471?"}
+{"role": "user", "text": "Explain what softmax of Q K transpose over root d_k does in attention."}
+{"role": "user", "text": "Stop, too fast. What is d_k?", "interrupt_after_ms": 900}
+{"role": "user", "text": "OK. And why divide by its square root?"}
