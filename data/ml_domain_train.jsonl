@@ -1,0 +1,70 @@
+{"domain": "finance_bank", "text": "Checking account #8832 summary: Mar 12 POS DEBIT GROCERY MART 64.20 DR. Mar 14 DIRECT DEPOSIT 3,200.00 CR. Available balance $5,410.85."}
+{"domain": "finance_bank", "text": "Invoice #INV-2025-11902. Bill to: Ananya Deshmukh, 88 Pine St, Seattle. 5 hrs consulting @ $110.00/hr. Tax 9.5% $52.25. Total due $602.25 by 12/15/2025."}
+{"domain": "finance_bank", "text": "Q2 FY25 revenue hit $2.45B, up 18% YoY and 3.2% QoQ. Non-GAAP EPS $1.14 vs $1.08 est. Operating margin 27.4%."}
+{"domain": "finance_bank", "text": "Wire transfer via NEFT Ref #UTR99201847 to HDFC account ending 7710. Amount INR 48,500.00. Processing fee ₹0.00. APR 19.99%."}
+{"domain": "finance_bank", "text": "Cab receipt from Downtown to Airport T1: 24 min, $38.40 incl. $5.00 airport surcharge. Plate 7ABC912. Tip $6.00."}
+{"domain": "finance_bank", "text": "Credit card statement ending 1094. Minimum payment due $35.00 by 01/05/2026. Foreign txn fee 2.5%. Closing balance 1,842.19 DR."}
+{"domain": "finance_bank", "text": "Purchase Order PO-7741: 12x SSD NVMe 2TB @ $149.99 each. Subtotal $1,799.88. Freight $25.00. Net 30 terms via ACH."}
+{"domain": "finance_bank", "text": "FY26 guidance raised to $4.10B-$4.25B. Share count 842.6M. Free cash flow margin 21.8%. Dividend $0.24 per share."}
+{"domain": "finance_bank", "text": "UPI Ref 419283746512 debited ₹1,299.00 DR to ZOMATO ORDER #9821. Closing bal ₹19,432.55 CR."}
+{"domain": "finance_bank", "text": "Delivery receipt: Order #ORD-55192, subtotal $62.10, delivery fee $4.99, sales tax 7.25% $4.50, total charged $71.59 to Visa ending 3309."}
+{"domain": "medical_rx", "text": "Rx: Azithromycin 500 mg PO OD x 3 days. Paracetamol 650 mg PRN fever. Pantoprazole 40 mg AC breakfast. Allergies: Penicillin. Dr. R. Kulkarni, MD."}
+{"domain": "medical_rx", "text": "Take 1 capsule (20 mg) omeprazole once daily 30 min before food. Avoid NSAIDs like naproxen 500 mg. Follow-up HbA1c check 03/14/2026."}
+{"domain": "medical_rx", "text": "Prescription #RX-44021: Lisinopril 10 mg PO qAM, Hydrochlorothiazide 25 mg daily. BP target < 130/80 mmHg. Refills: 2. Pharmacy ph. (650) 555-0198."}
+{"domain": "medical_rx", "text": "Patient presents with acute pharyngitis. Vitals: temp 101.4 F, HR 96 bpm, SpO2 98%. Prescribed Cefixime 200 mg BID x 5d. NKDA."}
+{"domain": "medical_rx", "text": "Dental follow-up Tue 08/18 @ 2:30pm w/ Dr. K. Patel, Suite 4A. Bring dental insurance ID #DEN-88120-B. Co-pay ~$30."}
+{"domain": "medical_rx", "text": "Rx: Insulin glargine 18 units SC qHS. Monitor fasting blood glucose daily. Sharps container provided. DEA # AB9876541."}
+{"domain": "medical_rx", "text": "Apply mupirocin 2% topical ointment TID to affected area for 7 days. Do not exceed 15 g/week. Call clinic (212) 555-0177 if rash worsens."}
+{"domain": "medical_rx", "text": "Discharge meds: Clopidogrel 75 mg OD, Rosuvastatin 10 mg nocte, Aspirin 81 mg PO daily. Cardiology review in 14 days."}
+{"domain": "medical_rx", "text": "Lab order: CBC, CMP, TSH, Lipid panel fasting 12 hrs. Appointment Mon 09:15 at Oakridge Clinic, ph. (312) 555-0114."}
+{"domain": "medical_rx", "text": "Rx: Salbutamol inhaler 100 mcg 2 puffs q4-6h PRN wheezing. Spacer advised. Refills: 1. Dr. M. Fernandez, MBBS."}
+{"domain": "travel_booking", "text": "Flight confirmed: BA 178 JFK->LHR dep Oct 12 19:30, arr Oct 13 07:40, seat 21A. Confirmation code 9PL4WM. Baggage 1 checked 23 kg."}
+{"domain": "travel_booking", "text": "Hotel booking at Grand Canal Suites, 45 Via Roma, 30121 Venice. Check-in Mon 04 May 14:00, check-out Thu 07 May 11:00. Ref #GCS-71920-IT."}
+{"domain": "travel_booking", "text": "Train 12002 Shatabdi Express, coach C3, seat 42. Departs New Delhi 06:00, arrives Bhopal 14:25. PNR 2849103756. Fare INR 1,420."}
+{"domain": "travel_booking", "text": "ETD 09:45 EST, ETA 13:20 PST. Gate B14, Boarding group 3. Carry govt. ID (passport/driver license) and printed boarding pass."}
+{"domain": "travel_booking", "text": "Your Eurostar reservation #EUR-44910 is confirmed for 2 passengers, car 11, seats 61-62. London St Pancras 10:31 -> Paris Gare du Nord 13:47 CET."}
+{"domain": "travel_booking", "text": "Cancellation free until 19/09 23:59 GMT. 3 nights deluxe room, breakfast included. Total EUR 540.00 payable at check-in."}
+{"domain": "travel_booking", "text": "Flight AI 101 DEL->ORD dep 02:15 IST, arr 07:35 CDT. Seat 32K. 2 checked bags (23 kg each). Online check-in opens 48 h prior."}
+{"domain": "travel_booking", "text": "POC: Col. R. Deshpande, Logistics Dept. ETA 16:00 UTC, ETD 17:30 UTC. Ref. no. TRV/2026/Q1/0412. Bring NOC and entry permit."}
+{"domain": "travel_booking", "text": "Ferry ticket #FRY-9032: departs Bergen 08:15, arrives Flåm 13:40. Cabin 204. Fare NOK 1,150 incl. port fees."}
+{"domain": "travel_booking", "text": "Rental car confirmed: Reservation #AVS-33819, pickup SFO Terminal 3 Thu 10:00, dropoff Sun 18:00. Compact SUV, unlimited miles."}
+{"domain": "names_places", "text": "Keynote speakers: Aoife Ní Bhriain (Cork), Trần Minh Quân (Ho Chi Minh City), Cuauhtémoc Vázquez-López (Puebla), and Małgorzata Kowalczyk (Gdańsk)."}
+{"domain": "names_places", "text": "Co-authors: Yoshua Bengio, Geoffrey Hinton, Andrej Karpathy, Oriol Vinyals, Percy Liang, Chelsea Finn, and Jurgen Schmidhuber."}
+{"domain": "names_places", "text": "Assign the support ticket to Visakhapatnam, cc Subramanian Chandrasekhar and Chloé Lefèvre-Dupont; partner contact is Søren Kierkegaard at Maersk A/S."}
+{"domain": "names_places", "text": "Committee members: Niamh Ó Súilleabháin (Galway), Phạm Thu Hương (Da Nang), Zbigniew Brzeziński (Warsaw), and Chidinma Nwosu (Abuja)."}
+{"domain": "names_places", "text": "Please forward the contract to Bengaluru office, attn: Krishnamachari Srikkanth and Agnès Varda-Moreau; vendor rep is Anders Ångström at Uppsala Labs."}
+{"domain": "names_places", "text": "Guests on stage: Seán Mac Giolla Easpaig, Kazuo Ishiguro, Chimamanda Ngozi Adichie, Władysław Reymont, and Ólafur Arnalds."}
+{"domain": "names_places", "text": "Escalation contacts: Thillaiyadi Valliammai (Chennai), Åsa Lindqvist (Göteborg), and Jean-Luc Mélenchon (Marseille)."}
+{"domain": "names_places", "text": "Reviewers: Wojciech Zaremba, Dzmitry Bahdanau, Kyunghyun Cho, Ashish Vaswani, Noam Shazeer, and Illia Polosukhin."}
+{"domain": "names_places", "text": "Route shipment to Kozhikode, notify Padmanabhan Balaram and Hélène Cixous; customs broker is Mikkel Nørgaard in Århus."}
+{"domain": "names_places", "text": "Moderators: Íñigo Montoya (Madrid), Cillian Ó Cearbhalláin (Belfast), Květa Peschke (Prague), and Tẹ́jú Cole (Ibadan)."}
+{"domain": "math_ml_paper", "text": "We minimize J(θ) = E[(y - f_θ(x))^2] + γ||θ||_1 with SGD using momentum μ = 0.9, lr = 1e-3, and weight decay λ = 1e-4 for 50k iterations."}
+{"domain": "math_ml_paper", "text": "Multi-head attention computes Concat(head_1, ..., head_h)W^O where W^O ∈ ℝ^{hd_v × d_model}. FlashAttention achieves 68% MFU on H100 vs 38% baseline."}
+{"domain": "math_ml_paper", "text": "QLoRA quantizes base weights to 4-bit NormalFloat and adds low-rank adapters ΔW = BA with r = 32, α = 64, dropout 0.1 on Mistral-7B."}
+{"domain": "math_ml_paper", "text": "Table 4 shows ROUGE-L of 42.1 ± 0.4 on CNN/DailyMail, +2.3 over T5-large (p < 0.005, Wilcoxon test, n = 500). Compute: 256 GPU-hours on 4xA100."}
+{"domain": "math_ml_paper", "text": "Suppose g: ℝ^d -> ℝ is convex and β-smooth. Nesterov accelerated gradient satisfies g(x_k) - g* <= 2β||x_0 - x*||^2 / (k + 1)^2."}
+{"domain": "math_ml_paper", "text": "We evaluate DPO and PPO with KL coefficient β = 0.05 across TruthfulQA, ARC-Challenge, MBPP, and AlpacaEval, reporting win-rate and pass@10."}
+{"domain": "math_ml_paper", "text": "The dense transformer has 32,450,120,000 parameters, trained on 8.5T tokens using 1.4 × 10^24 FLOPs, global batch size 1,024 × 4,096."}
+{"domain": "math_ml_paper", "text": "Cross-entropy loss H(p, q) = -∑ p(x) log q(x) reaches 1.82 nats/token on validation split after cosine annealing from η_max = 6e-4 to η_min = 6e-5."}
+{"domain": "math_ml_paper", "text": "Recall@5 improves from 74.2% to 81.9% (+7.7 pts) using hybrid BM25 + bi-encoder retrieval with margin τ = 0.07 and temperature 0.05."}
+{"domain": "math_ml_paper", "text": "Theorem 1: For any ε > 0 and δ ∈ (0, 1), empirical risk minimization converges at rate O(√(d log(1/δ) / n)) with probability at least 1 - δ."}
+{"domain": "code_cli_api", "text": "def attention_scores(q: torch.Tensor, k: torch.Tensor) -> torch.Tensor:\n    scale = math.sqrt(q.shape[-1])\n    return torch.matmul(q, k.transpose(-2, -1)) / scale"}
+{"domain": "code_cli_api", "text": "Run `pip install -r requirements.txt && pytest -v tests/test_norm.py::test_dates -k currency` with PYTHONPATH=. before committing."}
+{"domain": "code_cli_api", "text": "Fix: in `src/audio/decoder.py` line 87, change `bytes.decode('ascii')` to `bytes.decode('utf-8')` to handle diacritics. Closes #194. Reviewed-by: @dev2."}
+{"domain": "code_cli_api", "text": "GET /v2/voices/{voice_id}/status returns JSON {\"ready\": bool, \"latency_ms\": int}. Rate limit 120 req/min; returns 429 Too Many Requests on limit."}
+{"domain": "code_cli_api", "text": "Export CUDA_HOME=/usr/local/cuda-12.2 and LD_LIBRARY_PATH=/usr/local/cuda-12.2/lib64. Requires NVIDIA driver >= 535.104, cuDNN 8.9.7, PyTorch 2.3.1."}
+{"domain": "code_cli_api", "text": "async def stream_chunks(client, text: str) -> list[bytes]:\n    out = []\n    async for chunk in client.tts_stream(text=text):\n        out.append(chunk)\n    return out"}
+{"domain": "code_cli_api", "text": "Launch distributed job: `CUDA_VISIBLE_DEVICES=0,1,2,3 accelerate launch --num_processes=4 eval.py --batch_size 16 --fp16`."}
+{"domain": "code_cli_api", "text": "POST /api/v1/pronunciation accepts {\"word\": string, \"phonetic\": string} with header Authorization: Bearer <token> and returns 201 Created."}
+{"domain": "code_cli_api", "text": "Bugfix in `frontend/hooks/useAudio.ts`: replace `setInterval(poll, 100)` with `requestAnimationFrame` cleanup on unmount. PR #712."}
+{"domain": "code_cli_api", "text": "docker run --gpus all -e GRADIUM_API_KEY=$KEY -v /data:/workspace/data -p 8000:8000 python:3.11-slim bash -c 'uvicorn app:main'."}
+{"domain": "general_mixed", "text": "Call +1 (212) 555-0188 or +91 80 4092 1100. Verification OTP 914 602. Coordinates 28.6139° N, 77.2090° E. Bake at 350 °F (177 °C) for 20 min."}
+{"domain": "general_mixed", "text": "Chapter Two. By sunrise the harbor at Bergen was completely silent. Henrik counted seven fishing boats anchored near the pier and wrote 05:30, 0.8 m tide, light fog in his pocket notebook."}
+{"domain": "general_mixed", "text": "\"Wait for me,\" Elena whispered, tightening her scarf. \"The train won't wait,\" replied Marek, glancing at his watch. Outside, snow fell steadily across the empty platform."}
+{"domain": "general_mixed", "text": "Episode 7 of our AI podcast. Today we ask why small language models sometimes beat huge models on narrow tasks, and hear from two engineers who deployed a 3B model on a laptop."}
+{"domain": "general_mixed", "text": "Recipe notes: mix 3/4 cup rolled oats, 1½ tbsp honey, 0.25 tsp salt, and 200 ml warm milk. Rest 10 min before serving."}
+{"domain": "general_mixed", "text": "Support ref 0x4A9C-2025. Emergency hotline +44 161 496 0211. Office GPS 51.5074° N, 0.1278° W. Pickup PIN 6408."}
+{"domain": "general_mixed", "text": "The old observatory sat above the valley since 1894. Every evening at 18:45, the caretaker checked the brass barometer and recorded 1013.2 hPa in ink."}
+{"domain": "general_mixed", "text": "\"Did you lock the studio door?\" asked Sofia. \"Twice,\" Lucas said, jingling the keys. They walked down the rain-slicked stairs into the quiet alley."}
+{"domain": "general_mixed", "text": "Welcome back to Episode 19. Last week we explored why tokenization breaks arithmetic. Today we test three open-source tokenizers on decimal numbers and dates."}
+{"domain": "general_mixed", "text": "Sensor log: ambient temp 24.5 °C (76.1 °F), humidity 62%, battery 3.72 V, device ID 0x9E12-B4, GPS 37.7749° N, 122.4194° W."}

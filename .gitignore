@@ -1,0 +1,21 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets & API keys (NEVER commit Gradium API keys)
+.env
+.env.*
+
+# Generated audio, models & outputs
+*.wav
+*.pcm
+*.mp3
+artifacts/
+outputs/
+models/*.joblib
+.matplotlib/
