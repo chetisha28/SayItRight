@@ -1,0 +1,1184 @@
+{
+  "entries": [
+    {
+      "id": "med_rx",
+      "term": "Rx",
+      "aliases": ["Rx:", "R/x"],
+      "domain": "medical_rx",
+      "spoken_form": "prescription",
+      "phonetic_hint": "",
+      "usage_context": "prescription medication order header at start of medical note",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_bd",
+      "term": "BD",
+      "aliases": ["B.D.", "BID", "b.i.d."],
+      "domain": "medical_rx",
+      "spoken_form": "twice daily",
+      "phonetic_hint": "",
+      "usage_context": "medication dosage frequency bis in die after drug dose tablet mg",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_tds",
+      "term": "TDS",
+      "aliases": ["T.D.S.", "TID", "t.i.d."],
+      "domain": "medical_rx",
+      "spoken_form": "three times a day",
+      "phonetic_hint": "",
+      "usage_context": "medication dosage frequency ter in die after tablet dose mg",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_od",
+      "term": "OD",
+      "aliases": ["O.D.", "QD", "q.d."],
+      "domain": "medical_rx",
+      "spoken_form": "once daily",
+      "phonetic_hint": "",
+      "usage_context": "medication dosage frequency omni die once per day",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_po",
+      "term": "PO",
+      "aliases": ["P.O."],
+      "domain": "medical_rx",
+      "spoken_form": "by mouth",
+      "phonetic_hint": "",
+      "usage_context": "oral route of administration per os tablet capsule mg BID",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_qhs",
+      "term": "qHS",
+      "aliases": ["QHS", "q.h.s.", "HS"],
+      "domain": "medical_rx",
+      "spoken_form": "at bedtime",
+      "phonetic_hint": "",
+      "usage_context": "medication timing quaque hora somni before sleep",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_qam",
+      "term": "qAM",
+      "aliases": ["QAM", "q.a.m."],
+      "domain": "medical_rx",
+      "spoken_form": "every morning",
+      "phonetic_hint": "",
+      "usage_context": "medication timing every morning daily dose",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_nocte",
+      "term": "nocte",
+      "aliases": [],
+      "domain": "medical_rx",
+      "spoken_form": "at night",
+      "phonetic_hint": "nok-tay",
+      "usage_context": "Latin prescription direction take at night",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_prn",
+      "term": "PRN",
+      "aliases": ["p.r.n."],
+      "domain": "medical_rx",
+      "spoken_form": "as needed",
+      "phonetic_hint": "",
+      "usage_context": "pro re nata medication taken only when symptoms occur",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_sos",
+      "term": "SOS",
+      "aliases": ["S.O.S."],
+      "domain": "medical_rx",
+      "spoken_form": "if needed",
+      "phonetic_hint": "",
+      "usage_context": "si opus sit emergency or as needed prescription instruction",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_ac",
+      "term": "AC",
+      "aliases": ["a.c."],
+      "domain": "medical_rx",
+      "spoken_form": "before meals",
+      "phonetic_hint": "",
+      "usage_context": "ante cibum medication before breakfast or food",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_sc",
+      "term": "SC",
+      "aliases": ["SubQ", "subcut"],
+      "domain": "medical_rx",
+      "spoken_form": "subcutaneously",
+      "phonetic_hint": "sub-kyoo-tay-nee-us-lee",
+      "usage_context": "injection route under the skin insulin units",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_er",
+      "term": "ER",
+      "aliases": ["XR", "SR"],
+      "domain": "medical_rx",
+      "spoken_form": "extended release",
+      "phonetic_hint": "",
+      "usage_context": "slow release tablet formulation such as Metformin ER",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_nkda",
+      "term": "NKDA",
+      "aliases": [],
+      "domain": "medical_rx",
+      "spoken_form": "no known drug allergies",
+      "phonetic_hint": "",
+      "usage_context": "patient allergy status on medical prescription",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_tab",
+      "term": "Tab.",
+      "aliases": ["Tab", "tab."],
+      "domain": "medical_rx",
+      "spoken_form": "Tablet",
+      "phonetic_hint": "",
+      "usage_context": "tablet dosage form before drug name",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_dr_title",
+      "term": "Dr.",
+      "aliases": ["Dr"],
+      "domain": "medical_rx",
+      "spoken_form": "Doctor",
+      "phonetic_hint": "",
+      "usage_context": "physician title before person name Okonkwo Kulkarni Verma Mehta",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_mbbs",
+      "term": "MBBS",
+      "aliases": ["M.B.B.S."],
+      "domain": "medical_rx",
+      "spoken_form": "M B B S",
+      "phonetic_hint": "",
+      "usage_context": "medical degree credential after doctor name",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_md",
+      "term": "MD",
+      "aliases": ["M.D."],
+      "domain": "medical_rx",
+      "spoken_form": "M D",
+      "phonetic_hint": "",
+      "usage_context": "doctor of medicine credential after physician name",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_dea",
+      "term": "DEA",
+      "aliases": ["DEA #"],
+      "domain": "medical_rx",
+      "spoken_form": "D E A",
+      "phonetic_hint": "",
+      "usage_context": "prescriber registration number on medical prescription",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_inr_lab",
+      "term": "INR",
+      "aliases": [],
+      "domain": "medical_rx",
+      "spoken_form": "I N R",
+      "phonetic_hint": "",
+      "usage_context": "international normalized ratio blood clotting check apixaban warfarin",
+      "case_sensitive": true
+    },
+    {
+      "id": "med_spo2",
+      "term": "SpO2",
+      "aliases": [],
+      "domain": "medical_rx",
+      "spoken_form": "S p O two",
+      "phonetic_hint": "",
+      "usage_context": "blood oxygen saturation vitals percentage",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_hba1c",
+      "term": "HbA1c",
+      "aliases": ["A1c"],
+      "domain": "medical_rx",
+      "spoken_form": "hemoglobin A one C",
+      "phonetic_hint": "",
+      "usage_context": "blood glucose lab test check",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_mmhg",
+      "term": "mmHg",
+      "aliases": [],
+      "domain": "medical_rx",
+      "spoken_form": "millimeters of mercury",
+      "phonetic_hint": "",
+      "usage_context": "blood pressure measurement unit BP target",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_bpm",
+      "term": "bpm",
+      "aliases": [],
+      "domain": "medical_rx",
+      "spoken_form": "beats per minute",
+      "phonetic_hint": "",
+      "usage_context": "heart rate vitals measurement",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_ph",
+      "term": "ph.",
+      "aliases": ["ph"],
+      "domain": "medical_rx",
+      "spoken_form": "phone",
+      "phonetic_hint": "",
+      "usage_context": "pharmacy or clinic phone number abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_azithro",
+      "term": "Azithro",
+      "aliases": ["Azithromycin"],
+      "domain": "medical_rx",
+      "spoken_form": "Azithromycin",
+      "phonetic_hint": "uh-zith-roh-my-sin",
+      "usage_context": "antibiotic medication tablet 500 mg",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_amox_clav",
+      "term": "Amoxicillin-clavulanate",
+      "aliases": ["Amoxicillin", "clavulanate"],
+      "domain": "medical_rx",
+      "spoken_form": "Amoxicillin-clavulanate",
+      "phonetic_hint": "uh-mok-sih-sil-in klav-yoo-lan-ate",
+      "usage_context": "antibiotic prescription 875 mg 125 mg",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_apixaban",
+      "term": "apixaban",
+      "aliases": ["Apixaban"],
+      "domain": "medical_rx",
+      "spoken_form": "apixaban",
+      "phonetic_hint": "uh-pik-suh-ban",
+      "usage_context": "anticoagulant blood thinner tablet 5 mg",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_atorvastatin",
+      "term": "Atorvastatin",
+      "aliases": ["atorvastatin"],
+      "domain": "medical_rx",
+      "spoken_form": "Atorvastatin",
+      "phonetic_hint": "uh-tor-vuh-stat-in",
+      "usage_context": "cholesterol statin tablet 20 mg nocte",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_metformin",
+      "term": "Metformin",
+      "aliases": ["metformin"],
+      "domain": "medical_rx",
+      "spoken_form": "Metformin",
+      "phonetic_hint": "met-for-min",
+      "usage_context": "diabetes medication extended release 500 mg",
+      "case_sensitive": false
+    },
+    {
+      "id": "med_ibuprofen",
+      "term": "ibuprofen",
+      "aliases": ["Ibuprofen"],
+      "domain": "medical_rx",
+      "spoken_form": "ibuprofen",
+      "phonetic_hint": "eye-byoo-proh-fen",
+      "usage_context": "pain reliever NSAID 400 mg",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_dr",
+      "term": "DR",
+      "aliases": ["DR.", "Dr.", "Dr"],
+      "domain": "finance_bank",
+      "spoken_form": "debit",
+      "phonetic_hint": "",
+      "usage_context": "bank statement transaction debit entry after currency amount",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_cr",
+      "term": "CR",
+      "aliases": ["CR.", "Cr."],
+      "domain": "finance_bank",
+      "spoken_form": "credit",
+      "phonetic_hint": "",
+      "usage_context": "bank statement payroll deposit credit entry after amount",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_bd",
+      "term": "BD",
+      "aliases": ["B.D."],
+      "domain": "finance_bank",
+      "spoken_form": "bank draft",
+      "phonetic_hint": "",
+      "usage_context": "banking payment instrument demand or bank draft",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_ach",
+      "term": "ACH",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "A C H",
+      "phonetic_hint": "",
+      "usage_context": "automated clearing house bank transfer payroll",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_neft",
+      "term": "NEFT",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "N E F T",
+      "phonetic_hint": "",
+      "usage_context": "national electronic funds transfer India bank wire",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_rtgs",
+      "term": "RTGS",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "R T G S",
+      "phonetic_hint": "",
+      "usage_context": "real time gross settlement high value bank transfer",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_imps",
+      "term": "IMPS",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "I M P S",
+      "phonetic_hint": "",
+      "usage_context": "immediate payment service India bank transfer",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_upi",
+      "term": "UPI",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "U P I",
+      "phonetic_hint": "",
+      "usage_context": "unified payments interface digital payment ref",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_gstin",
+      "term": "GSTIN",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "G S T I N",
+      "phonetic_hint": "",
+      "usage_context": "goods and services tax identification number invoice",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_cgst",
+      "term": "CGST",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "C G S T",
+      "phonetic_hint": "",
+      "usage_context": "central goods and services tax invoice line item",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_hsn",
+      "term": "HSN",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "H S N",
+      "phonetic_hint": "",
+      "usage_context": "harmonized system of nomenclature tax code on invoice",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_apr",
+      "term": "APR",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "A P R",
+      "phonetic_hint": "",
+      "usage_context": "annual percentage rate credit card statement interest",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_eps",
+      "term": "EPS",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "earnings per share",
+      "phonetic_hint": "",
+      "usage_context": "financial earnings report non-GAAP EPS consensus",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_yoy",
+      "term": "YoY",
+      "aliases": ["Y/Y"],
+      "domain": "finance_bank",
+      "spoken_form": "year over year",
+      "phonetic_hint": "",
+      "usage_context": "financial growth metric revenue up percentage",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_qoq",
+      "term": "QoQ",
+      "aliases": ["Q/Q"],
+      "domain": "finance_bank",
+      "spoken_form": "quarter over quarter",
+      "phonetic_hint": "",
+      "usage_context": "quarterly financial growth metric",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_gaap",
+      "term": "non-GAAP",
+      "aliases": ["GAAP"],
+      "domain": "finance_bank",
+      "spoken_form": "non-gap",
+      "phonetic_hint": "non gap",
+      "usage_context": "financial accounting earnings reporting standard",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_mktp",
+      "term": "*MKTP",
+      "aliases": ["MKTP"],
+      "domain": "finance_bank",
+      "spoken_form": "marketplace",
+      "phonetic_hint": "",
+      "usage_context": "card merchant descriptor AMAZON.COM *MKTP",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_p2p",
+      "term": "P2P",
+      "aliases": [],
+      "domain": "finance_bank",
+      "spoken_form": "peer to peer",
+      "phonetic_hint": "",
+      "usage_context": "ZELLE P2P bank transfer descriptor",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_po",
+      "term": "PO",
+      "aliases": ["P.O."],
+      "domain": "finance_bank",
+      "spoken_form": "purchase order",
+      "phonetic_hint": "",
+      "usage_context": "invoice procurement purchase order terms ACH",
+      "case_sensitive": true
+    },
+    {
+      "id": "fin_incl",
+      "term": "incl.",
+      "aliases": ["incl"],
+      "domain": "finance_bank",
+      "spoken_form": "including",
+      "phonetic_hint": "",
+      "usage_context": "price or fare including taxes or toll",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_apt",
+      "term": "Apt",
+      "aliases": ["Apt."],
+      "domain": "finance_bank",
+      "spoken_form": "Apartment",
+      "phonetic_hint": "",
+      "usage_context": "billing address apartment suite",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_st",
+      "term": "St",
+      "aliases": ["St."],
+      "domain": "finance_bank",
+      "spoken_form": "Street",
+      "phonetic_hint": "",
+      "usage_context": "street address Market St Pine St",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_dr_street",
+      "term": "Dr.",
+      "aliases": ["Dr"],
+      "domain": "finance_bank",
+      "spoken_form": "Drive",
+      "phonetic_hint": "",
+      "usage_context": "street address suffix Oak Dr Elm Dr after street name",
+      "case_sensitive": false
+    },
+    {
+      "id": "fin_intl",
+      "term": "Intl.",
+      "aliases": ["Intl"],
+      "domain": "finance_bank",
+      "spoken_form": "International",
+      "phonetic_hint": "",
+      "usage_context": "airport or company name San Francisco Intl",
+      "case_sensitive": false
+    },
+    {
+      "id": "trv_eta",
+      "term": "ETA",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "estimated time of arrival",
+      "phonetic_hint": "",
+      "usage_context": "flight train transit arrival time",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_etd",
+      "term": "ETD",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "estimated time of departure",
+      "phonetic_hint": "",
+      "usage_context": "flight train transit departure time",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_dep",
+      "term": "dep",
+      "aliases": ["dep."],
+      "domain": "travel_booking",
+      "spoken_form": "departs",
+      "phonetic_hint": "",
+      "usage_context": "flight schedule departure time",
+      "case_sensitive": false
+    },
+    {
+      "id": "trv_arr",
+      "term": "arr",
+      "aliases": ["arr."],
+      "domain": "travel_booking",
+      "spoken_form": "arrives",
+      "phonetic_hint": "",
+      "usage_context": "flight schedule arrival time",
+      "case_sensitive": false
+    },
+    {
+      "id": "trv_pnr",
+      "term": "PNR",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "P N R",
+      "phonetic_hint": "",
+      "usage_context": "passenger name record train or flight booking number",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_poc",
+      "term": "POC",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "point of contact",
+      "phonetic_hint": "",
+      "usage_context": "logistics or travel itinerary contact person",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_noc",
+      "term": "NOC",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "no objection certificate",
+      "phonetic_hint": "",
+      "usage_context": "travel or official clearance document in PDF",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_nb",
+      "term": "NB",
+      "aliases": ["N.B.", "NB:"],
+      "domain": "travel_booking",
+      "spoken_form": "note well",
+      "phonetic_hint": "",
+      "usage_context": "nota bene important reminder instruction",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_govt",
+      "term": "govt.",
+      "aliases": ["govt"],
+      "domain": "travel_booking",
+      "spoken_form": "government",
+      "phonetic_hint": "",
+      "usage_context": "government ID passport driver license",
+      "case_sensitive": false
+    },
+    {
+      "id": "trv_dept",
+      "term": "Dept.",
+      "aliases": ["Dept"],
+      "domain": "travel_booking",
+      "spoken_form": "Department",
+      "phonetic_hint": "",
+      "usage_context": "organization department address",
+      "case_sensitive": false
+    },
+    {
+      "id": "trv_dl",
+      "term": "DL",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "driver's license",
+      "phonetic_hint": "",
+      "usage_context": "government ID passport or DL",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_cet",
+      "term": "CET",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "Central European Time",
+      "phonetic_hint": "",
+      "usage_context": "European travel hotel cancellation timezone",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_pst",
+      "term": "PST",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "Pacific Standard Time",
+      "phonetic_hint": "",
+      "usage_context": "US west coast travel departure arrival timezone",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_ist",
+      "term": "IST",
+      "aliases": [],
+      "domain": "travel_booking",
+      "spoken_form": "Indian Standard Time",
+      "phonetic_hint": "",
+      "usage_context": "India flight departure arrival timezone",
+      "case_sensitive": true
+    },
+    {
+      "id": "trv_hotel_marais",
+      "term": "Hôtel Le Marais",
+      "aliases": ["Le Marais"],
+      "domain": "travel_booking",
+      "spoken_form": "Hôtel Le Marais",
+      "phonetic_hint": "oh-tel luh mah-ray",
+      "usage_context": "Paris hotel name French pronunciation",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_et_al",
+      "term": "et al.",
+      "aliases": ["et al"],
+      "domain": "math_ml_paper",
+      "spoken_form": "et al",
+      "phonetic_hint": "et ahl",
+      "usage_context": "academic paper citation Dao et al 2023 Hu et al 2021",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_ibid",
+      "term": "ibid.",
+      "aliases": ["ibid"],
+      "domain": "math_ml_paper",
+      "spoken_form": "ibidem",
+      "phonetic_hint": "ih-bye-dem",
+      "usage_context": "academic citation referencing previous source",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_arxiv",
+      "term": "arXiv",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "archive",
+      "phonetic_hint": "ar-kyve",
+      "usage_context": "research paper preprint repository",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_ieee",
+      "term": "IEEE",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "I triple E",
+      "phonetic_hint": "",
+      "usage_context": "engineering conference journal publisher",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_adamw",
+      "term": "AdamW",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "Adam W",
+      "phonetic_hint": "",
+      "usage_context": "machine learning optimizer decoupled weight decay",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_lora",
+      "term": "LoRA",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "LoRA",
+      "phonetic_hint": "lor-uh",
+      "usage_context": "low-rank adaptation fine-tuning method Hu et al",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_mfu",
+      "term": "MFU",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "M F U",
+      "phonetic_hint": "",
+      "usage_context": "model FLOPs utilization H100 GPU efficiency",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_flops",
+      "term": "FLOPs",
+      "aliases": ["FLOP"],
+      "domain": "math_ml_paper",
+      "spoken_form": "flops",
+      "phonetic_hint": "flops",
+      "usage_context": "floating point operations compute budget",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_bleu",
+      "term": "BLEU-4",
+      "aliases": ["BLEU"],
+      "domain": "math_ml_paper",
+      "spoken_form": "blue four",
+      "phonetic_hint": "bloo four",
+      "usage_context": "machine translation evaluation metric WMT14",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_rlhf",
+      "term": "RLHF",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "R L H F",
+      "phonetic_hint": "",
+      "usage_context": "reinforcement learning from human feedback PPO DPO",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_ppo",
+      "term": "PPO",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "P P O",
+      "phonetic_hint": "",
+      "usage_context": "proximal policy optimization RLHF KL penalty",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_dpo",
+      "term": "DPO",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "D P O",
+      "phonetic_hint": "",
+      "usage_context": "direct preference optimization baseline",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_grpo",
+      "term": "GRPO",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "G R P O",
+      "phonetic_hint": "",
+      "usage_context": "group relative policy optimization RLHF baseline",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_sft",
+      "term": "SFT-only",
+      "aliases": ["SFT"],
+      "domain": "math_ml_paper",
+      "spoken_form": "S F T only",
+      "phonetic_hint": "",
+      "usage_context": "supervised fine-tuning baseline",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_mmlu",
+      "term": "MMLU",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "M M L U",
+      "phonetic_hint": "",
+      "usage_context": "language model evaluation benchmark",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_gsm8k",
+      "term": "GSM8K",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "G S M eight K",
+      "phonetic_hint": "",
+      "usage_context": "grade school math benchmark",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_bf16",
+      "term": "bf16",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "b float sixteen",
+      "phonetic_hint": "",
+      "usage_context": "brain floating point 16-bit checkpoint precision",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_int8",
+      "term": "int8",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "int eight",
+      "phonetic_hint": "",
+      "usage_context": "8-bit integer quantized checkpoint",
+      "case_sensitive": false
+    },
+    {
+      "id": "math_gib",
+      "term": "GiB",
+      "aliases": [],
+      "domain": "math_ml_paper",
+      "spoken_form": "gibibytes",
+      "phonetic_hint": "gih-bee-bytes",
+      "usage_context": "checkpoint size memory capacity",
+      "case_sensitive": true
+    },
+    {
+      "id": "math_vs",
+      "term": "vs.",
+      "aliases": ["vs"],
+      "domain": "math_ml_paper",
+      "spoken_form": "versus",
+      "phonetic_hint": "",
+      "usage_context": "comparison between baseline and method",
+      "case_sensitive": false
+    },
+    {
+      "id": "code_pytest",
+      "term": "pytest",
+      "aliases": [],
+      "domain": "code_cli_api",
+      "spoken_form": "pie test",
+      "phonetic_hint": "pie-test",
+      "usage_context": "Python test runner CLI command",
+      "case_sensitive": false
+    },
+    {
+      "id": "code_uvicorn",
+      "term": "uvicorn",
+      "aliases": [],
+      "domain": "code_cli_api",
+      "spoken_form": "you-vee-corn",
+      "phonetic_hint": "yoo-vee-korn",
+      "usage_context": "ASGI web server CLI command",
+      "case_sensitive": false
+    },
+    {
+      "id": "code_cuda",
+      "term": "CUDA",
+      "aliases": [],
+      "domain": "code_cli_api",
+      "spoken_form": "Coo-da",
+      "phonetic_hint": "koo-dah",
+      "usage_context": "NVIDIA GPU compute platform driver",
+      "case_sensitive": true
+    },
+    {
+      "id": "code_cudnn",
+      "term": "cuDNN",
+      "aliases": [],
+      "domain": "code_cli_api",
+      "spoken_form": "coo-D-N-N",
+      "phonetic_hint": "koo dee en en",
+      "usage_context": "NVIDIA deep neural network library",
+      "case_sensitive": false
+    },
+    {
+      "id": "code_torchrun",
+      "term": "torchrun",
+      "aliases": [],
+      "domain": "code_cli_api",
+      "spoken_form": "torch run",
+      "phonetic_hint": "",
+      "usage_context": "PyTorch distributed training launcher CLI",
+      "case_sensitive": false
+    },
+    {
+      "id": "code_json",
+      "term": "JSON",
+      "aliases": [],
+      "domain": "code_cli_api",
+      "spoken_form": "Jay-son",
+      "phonetic_hint": "jay-sun",
+      "usage_context": "HTTP API payload format",
+      "case_sensitive": true
+    },
+    {
+      "id": "code_sha256",
+      "term": "SHA-256",
+      "aliases": [],
+      "domain": "code_cli_api",
+      "spoken_form": "shah two fifty-six",
+      "phonetic_hint": "shah two fif-tee-six",
+      "usage_context": "cryptographic hash checksum digest",
+      "case_sensitive": false
+    },
+    {
+      "id": "code_utf8",
+      "term": "utf8",
+      "aliases": ["UTF-8"],
+      "domain": "code_cli_api",
+      "spoken_form": "U T F eight",
+      "phonetic_hint": "",
+      "usage_context": "Unicode character encoding Buffer.from",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_nguyen",
+      "term": "Nguyễn",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Nguyễn",
+      "phonetic_hint": "nwin",
+      "usage_context": "Vietnamese family name Nguyen Thi Hong Nhung",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_siobhan",
+      "term": "Siobhan",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Siobhan",
+      "phonetic_hint": "shih-vawn",
+      "usage_context": "Irish first name Siobhan Ni Mhaoldhomhnaigh Dublin",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_mhaoldhomhnaigh",
+      "term": "Mhaoldhomhnaigh",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Mhaoldhomhnaigh",
+      "phonetic_hint": "weel-ow-nee",
+      "usage_context": "Irish surname Dublin panelist",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_xochitl",
+      "term": "Xóchitl",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Xóchitl",
+      "phonetic_hint": "soh-cheel",
+      "usage_context": "Mexican Nahuatl first name Oaxaca",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_oluwaseun",
+      "term": "Ọlúwaṣeun",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Ọlúwaṣeun",
+      "phonetic_hint": "oh-loo-wah-shay-oon",
+      "usage_context": "Yoruba first name Lagos Nigeria",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_szczesny",
+      "term": "Szczęsny",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Szczęsny",
+      "phonetic_hint": "shchen-snee",
+      "usage_context": "Polish surname Jaroslaw Szczesny Lodz",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_lodz",
+      "term": "Łódź",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Łódź",
+      "phonetic_hint": "woodge",
+      "usage_context": "Polish city name",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_lukasz",
+      "term": "Łukasz",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Łukasz",
+      "phonetic_hint": "woo-kash",
+      "usage_context": "Polish first name Lukasz Kaiser",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_bjorn",
+      "term": "Bjørn",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Bjørn",
+      "phonetic_hint": "byorn",
+      "usage_context": "Nordic first name Bjorn Odegaard",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_odegaard",
+      "term": "Ødegaard",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Ødegaard",
+      "phonetic_hint": "ur-deh-gor",
+      "usage_context": "Norwegian surname vendor contact Orsted",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_orsted",
+      "term": "Ørsted",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Ørsted",
+      "phonetic_hint": "ur-sted",
+      "usage_context": "Danish company name Orsted A/S",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_thiruvananthapuram",
+      "term": "Thiruvananthapuram",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Thiruvananthapuram",
+      "phonetic_hint": "tee-roo-vuh-nun-thuh-poo-rum",
+      "usage_context": "Indian city capital of Kerala",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_okonkwo_hernandez",
+      "term": "Okonkwo-Hernández",
+      "aliases": ["Okonkwo"],
+      "domain": "names_places",
+      "spoken_form": "Okonkwo-Hernández",
+      "phonetic_hint": "oh-kon-kwoh air-nan-dez",
+      "usage_context": "doctor hyphenated surname on prescription",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_nwachukwu_ferreira",
+      "term": "Nwachukwu-Ferreira",
+      "aliases": ["Nwachukwu"],
+      "domain": "names_places",
+      "spoken_form": "Nwachukwu-Ferreira",
+      "phonetic_hint": "nwah-choo-koo feh-ray-rah",
+      "usage_context": "dentist hyphenated surname",
+      "case_sensitive": false
+    },
+    {
+      "id": "name_skarvoy",
+      "term": "Skarvøy",
+      "aliases": [],
+      "domain": "names_places",
+      "spoken_form": "Skarvøy",
+      "phonetic_hint": "skar-voy",
+      "usage_context": "Nordic island place name in story",
+      "case_sensitive": false
+    },
+    {
+      "id": "gen_otp",
+      "term": "OTP",
+      "aliases": [],
+      "domain": "general_mixed",
+      "spoken_form": "O T P",
+      "phonetic_hint": "",
+      "usage_context": "one time password verification code digits",
+      "case_sensitive": true
+    },
+    {
+      "id": "gen_pin",
+      "term": "PIN",
+      "aliases": [],
+      "domain": "general_mixed",
+      "spoken_form": "pin",
+      "phonetic_hint": "",
+      "usage_context": "ride pickup or verification PIN digits",
+      "case_sensitive": true
+    },
+    {
+      "id": "gen_tsp",
+      "term": "tsp",
+      "aliases": [],
+      "domain": "general_mixed",
+      "spoken_form": "teaspoon",
+      "phonetic_hint": "",
+      "usage_context": "cooking recipe measurement reading",
+      "case_sensitive": false
+    },
+    {
+      "id": "gen_tbsp",
+      "term": "tbsp",
+      "aliases": [],
+      "domain": "general_mixed",
+      "spoken_form": "tablespoon",
+      "phonetic_hint": "",
+      "usage_context": "cooking recipe measurement reading",
+      "case_sensitive": false
+    },
+    {
+      "id": "gen_hpa",
+      "term": "hPa",
+      "aliases": [],
+      "domain": "general_mixed",
+      "spoken_form": "hectopascals",
+      "phonetic_hint": "hek-toh-pass-kulz",
+      "usage_context": "barometer atmospheric pressure sensor reading",
+      "case_sensitive": false
+    }
+  ]
+}
