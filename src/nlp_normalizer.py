@@ -71,6 +71,8 @@ _FRACTION_CHARS = {
     "½": "one half", "⅓": "one third", "⅔": "two thirds",
     "¼": "one quarter", "¾": "three quarters",
 }
+_DATA_UNITS = {"GB": "gigabytes", "MB": "megabytes", "TB": "terabytes", "KB": "kilobytes"}
+_US_STATES = {"CA": "California", "NY": "New York", "TX": "Texas", "WA": "Washington", "MA": "Massachusetts"}
 
 _NON_BREAKING_ABBREVS = (
     "Dr", "Mr", "Mrs", "Ms", "Prof", "St", "ph", "vs", "al", "ibid",
@@ -132,7 +134,13 @@ def int_to_words_indian(n: int) -> str:
 
 
 def digits_to_words(digits: str) -> str:
-    return " ".join(_DIGIT_WORDS.get(ch, ch) for ch in digits if ch.isdigit())
+    clean = [ch for ch in digits if ch.isdigit()]
+    words = [_DIGIT_WORDS.get(ch, ch) for ch in clean]
+    if len(words) > 6:
+        # Group long IDs/accounts in chunks of 4 with commas so TTS pauses naturally
+        groups = [" ".join(words[i : i + 4]) for i in range(0, len(words), 4)]
+        return ", ".join(groups)
+    return " ".join(words)
 
 
 def decimal_to_words(num_str: str, indian: bool = False) -> str:
@@ -158,8 +166,8 @@ def split_sentences(text: str) -> list[str]:
     if not text or not text.strip():
         return []
 
-    # Replace pipe delimiters and newlines into explicit sentence breaks first
-    lines = [seg.strip() for seg in re.split(r"\n+|\s*\|\s*", text) if seg.strip()]
+    # Split newlines and spaced table pipes (avoid splitting math `p(y|x)` or JSON `"a" | "b"`)
+    lines = [seg.strip() for seg in re.split(r"\n+|\s+\|\s+(?![\"'])", text) if seg.strip()]
     sentences: list[str] = []
 
     for line in lines:
@@ -202,7 +210,7 @@ def _split_identifier(ident: str) -> str:
 def _spell_alnum_code(code: str) -> str:
     """Spell out IDs/codes like INV-2026-00417 or 6XK9QZ cleanly."""
     parts: list[str] = []
-    for ch in code:
+    for idx, ch in enumerate(code):
         if ch == "-":
             parts.append("dash")
         elif ch == "/":
@@ -214,7 +222,11 @@ def _spell_alnum_code(code: str) -> str:
         elif ch.isdigit():
             parts.append(_DIGIT_WORDS[ch])
         elif ch.isalpha():
-            parts.append(ch.upper())
+            # Disambiguate uppercase 'O' immediately before digits (e.g., FO1234563)
+            if ch == "O" and idx + 1 < len(code) and code[idx + 1].isdigit():
+                parts.append("letter O,")
+            else:
+                parts.append(ch.upper())
     return " ".join(parts)
 
 
@@ -237,6 +249,7 @@ class NormalizedResult:
     normalized_sentences: list[str]
     spoken_script: str
     ssml_script: str
+    tts_script: str
     tagged_spans: list[TaggedSpan]
     pronunciation_hints: dict[str, str]
     critical_entities: list[str]
@@ -307,6 +320,37 @@ class NLPNormalizer:
         entities: list[str],
     ) -> str:
         s = sentence
+        # Pre-clean range dashes, union pipes, and shorthand markers (@, w/, ~, #, vs.)
+        s = re.sub(r"([0-9A-Za-z])\s*[–—]\s*([$₹€£]?\d)", r"\1 to \2", s)
+        s = re.sub(r'(["\'])\s+\|\s+(["\'])', r"\1 or \2", s)
+        s = re.sub(r"\bw/", "with ", s, flags=re.IGNORECASE)
+        s = re.sub(r"(?:^|\s)@\s*", " at ", s)
+        s = re.sub(r"~\s*([$₹€£]?\d)", r"approximately \1", s)
+        s = re.sub(r"\b([A-Za-z]+)\s+#\s*(?=[A-Za-z0-9])", r"\1 number ", s)
+        s = re.sub(r"\bvs\.", "versus", s, flags=re.IGNORECASE)
+        if domain == "medical_rx":
+            s = re.sub(
+                r"×\s*(\d+)\s*(days?|weeks?|hrs?|hours?)",
+                lambda m: f"for {int_to_words_western(int(m.group(1)))} {m.group(2)}",
+                s,
+                flags=re.IGNORECASE,
+            )
+        if domain == "finance_bank":
+            # Smooth slash-joined bank merchant tags containing letters (never touch dates like 06/12/2026)
+            s = re.sub(
+                r"\b(?=[A-Z0-9/]*[A-Z])[A-Z0-9]{2,}(?:/[A-Z0-9]{2,})+\b",
+                lambda m: (
+                    m.group(0)
+                    if m.group(0).isdigit() or not all(any(c.isalpha() for c in seg) for seg in m.group(0).split("/"))
+                    else ", ".join(part if part == "P2P" else part.title() for part in m.group(0).split("/"))
+                ),
+                s,
+            )
+            s = re.sub(
+                r"\bPAYROLL\s+(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b",
+                lambda m: f"payroll {_MONTH_ABBREV[m.group(1).lower()]}",
+                s,
+            )
 
         # 1. Currency ranges or scaled amounts like $1.95B–$2.05B or $1.84B
         def _repl_scaled_currency(m: re.Match[str]) -> str:
@@ -362,17 +406,20 @@ class NLPNormalizer:
 
         s = re.sub(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b", _repl_date, s)
 
-        # 5. Month-Day or Day-Month: Nov 03, Fri 27 Nov, Oct 12
+        # 5. Month-Day or Day-Month: Nov 03, Fri 27 Nov, Oct 12 (never match 'APR 36.99%' or 'OCT 4,850')
         def _repl_month_day(m: re.Match[str]) -> str:
             mon_raw, day_str = m.group(1), m.group(2)
+            day_val = int(day_str)
+            if mon_raw == "APR" or not (1 <= day_val <= 31):
+                return m.group(0)
             mon = _MONTH_ABBREV.get(mon_raw.lower(), mon_raw)
-            spoken = f"{mon} {_ordinal(int(day_str))}"
+            spoken = f"{mon} {_ordinal(day_val)}"
             entities.append(spoken)
             tagged.append(TaggedSpan(m.group(0), "DATE", spoken))
             return spoken
 
         s = re.sub(
-            r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{1,2})\b",
+            r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{1,2})(?![,\.\d])\b",
             _repl_month_day,
             s,
             flags=re.IGNORECASE,
@@ -380,8 +427,11 @@ class NLPNormalizer:
 
         def _repl_day_month(m: re.Match[str]) -> str:
             day_str, mon_raw = m.group(1), m.group(2)
+            day_val = int(day_str)
+            if not (1 <= day_val <= 31):
+                return m.group(0)
             mon = _MONTH_ABBREV.get(mon_raw.lower(), mon_raw)
-            spoken = f"{_ordinal(int(day_str))} {mon}"
+            spoken = f"{_ordinal(day_val)} {mon}"
             entities.append(spoken)
             tagged.append(TaggedSpan(m.group(0), "DATE", spoken))
             return spoken
@@ -426,6 +476,21 @@ class NLPNormalizer:
             flags=re.IGNORECASE,
         )
 
+        # 7b. Hardware models & Suite/Apt/Seat/Car codes (H100, A100, Apt 2B, Suite 12B, seat 14C, car B4)
+        s = re.sub(r"\b([HA])(100|800)\b", lambda m: f"{m.group(1)} {int_to_words_western(int(m.group(2)))},", s)
+        s = re.sub(
+            r"\b(Apt|Suite|seat|car)\s+(\d+)([A-Z])\b",
+            lambda m: f"{'Apartment' if m.group(1).lower() == 'apt' else m.group(1)} {int_to_words_western(int(m.group(2)))} {m.group(3)}",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(
+            r"\b(car)\s+([A-Z])(\d+)\b",
+            lambda m: f"{m.group(1)} {m.group(2)} {int_to_words_western(int(m.group(3)))}",
+            s,
+            flags=re.IGNORECASE,
+        )
+
         # 8. Alphanumeric / Hex / Invoice / Group IDs (e.g., INV-2026-00417, 0x7F3A-2026, 6XK9QZ, FO1234563)
         def _repl_id_code(m: re.Match[str]) -> str:
             raw = m.group(0).lstrip("#")
@@ -452,12 +517,28 @@ class NLPNormalizer:
 
         s = re.sub(r"\b([A-Z]{3})\s*(?:→|->)\s*([A-Z]{3})\b", _repl_route, s)
 
+        # 9b. US State + 5-digit ZIP (e.g., CA 94103 -> California, nine four one zero three)
+        s = re.sub(
+            r"\b(" + "|".join(_US_STATES.keys()) + r")\s+(\d{5})\b",
+            lambda m: f"{_US_STATES[m.group(1)]}, {digits_to_words(m.group(2))}",
+            s,
+        )
+
+        # 9d. Unit rates (/hr, /yr, /mo, req/min) & Medical dosage ratios (mg/125 mg)
+        s = re.sub(r"\breq/min\b", "requests per minute", s, flags=re.IGNORECASE)
+        s = re.sub(r"/hr\b", " per hour", s, flags=re.IGNORECASE)
+        s = re.sub(r"/yr\b", " per year", s, flags=re.IGNORECASE)
+        s = re.sub(r"/mo\b", " per month", s, flags=re.IGNORECASE)
+        s = re.sub(r"\b(\d+(?:\.\d+)?)\s*(mg|mcg|ml)\s*/\s*(\d+(?:\.\d+)?)\s*(mg|mcg|ml)\b", r"\1 \2 over \3 \4", s, flags=re.IGNORECASE)
+
         # 10. URLs, API paths, and pytest node IDs (/v1/tts/stream, tests/test_rope.py::test_rotary_half)
         def _repl_path(m: re.Match[str]) -> str:
             raw = m.group(0)
-            cleaned = raw.replace("::", " double colon ").replace("/", " slash ").replace(".", " dot ")
+            suffix_dot = "." if raw.endswith(".") else ""
+            core = raw[:-1] if suffix_dot else raw
+            cleaned = core.replace("::", " double colon ").replace("/", " slash ").replace(".", " dot ")
             cleaned = re.sub(r"\b([A-Za-z0-9_]+)\b", lambda im: _split_identifier(im.group(1)) if "_" in im.group(1) else im.group(1), cleaned)
-            cleaned = " ".join(cleaned.split())
+            cleaned = " ".join(cleaned.split()) + suffix_dot
             tagged.append(TaggedSpan(raw, "CODE", cleaned))
             return cleaned
 
@@ -472,10 +553,15 @@ class NLPNormalizer:
 
         s = re.sub(r"\b([A-Z]{2,})\.(COM|ORG|NET|IO|AI)\b", _repl_domain, s)
 
-        # 12. Percentages & scientific notation (8.625%, 2.1 × 10²⁵)
+        # 12. Percentages & scientific notation (8.625%, 2.1 × 10²⁵, 3e-4)
         s = re.sub(
             r"(\d+(?:\.\d+)?)\s*×\s*10([⁰¹²³⁴⁵⁶⁷⁸⁹]+|\^\d+)",
             lambda m: f"{decimal_to_words(m.group(1))} times ten to the power {int_to_words_western(int(m.group(2).lstrip('^').translate(_SUPERSCRIPT_MAP)))}",
+            s,
+        )
+        s = re.sub(
+            r"\b(\d+(?:\.\d+)?)e([+-]?)(\d+)\b",
+            lambda m: f"{decimal_to_words(m.group(1))} times ten to the {'minus ' if m.group(2) == '-' else ''}{int_to_words_western(int(m.group(3)))}",
             s,
         )
         def _repl_percent(m: re.Match[str]) -> str:
@@ -503,8 +589,36 @@ class NLPNormalizer:
         s = re.sub(r"\b(\d+(?:\.\d+)?)\s*hrs?\b", lambda m: f"{decimal_to_words(m.group(1))} hours", s)
         s = re.sub(r"\b(\d+(?:\.\d+)?)\s*ms\b", lambda m: f"{decimal_to_words(m.group(1))} milliseconds", s)
         s = re.sub(r"\b(\d+(?:\.\d+)?)\s*min\b", lambda m: f"{decimal_to_words(m.group(1))} minutes", s)
+        s = re.sub(r"\b(\d+(?:\.\d+)?)\s+m(?=[,.;:\s]|$)", lambda m: f"{decimal_to_words(m.group(1))} meters", s)
+        s = re.sub(
+            r"\b(\d+(?:\.\d+)?)\s*(GB|MB|TB|KB)\b",
+            lambda m: f"{decimal_to_words(m.group(1))} {_DATA_UNITS[m.group(2)]}",
+            s,
+        )
 
-        # 14. Math & Greek symbols
+        # Standalone non-currency scaled numbers (e.g., 1.2M, 15.2T, 1,019.4M, 100k)
+        def _repl_scaled_num(m: re.Match[str]) -> str:
+            num_part = m.group(1) or m.group(3)
+            scale_ch = m.group(2) or m.group(4)
+            entities.append(m.group(0))
+            return f"{decimal_to_words(num_part)} {_SCALE_WORDS[scale_ch.upper()]}"
+
+        s = re.sub(r"\b(\d[\d,]*\.\d+)\s*([MBTK])\b|\b(\d[\d,]*)(k)\b", _repl_scaled_num, s)
+
+        # Multi-dot version numbers (e.g., 550.54.15, 9.1.0)
+        s = re.sub(
+            r"\b\d+(?:\.\d+){2,}\b",
+            lambda m: " dot ".join(int_to_words_western(int(p)) for p in m.group(0).split(".")),
+            s,
+        )
+
+        # 14. Math & Greek symbols + ML/Transpose notation
+        s = s.replace("QKᵀ", "Q K transpose").replace("ᵀ", " transpose")
+        s = re.sub(r"\bseq len\b", "sequence length", s, flags=re.IGNORECASE)
+        s = re.sub(r"\bsoftmax\(", "softmax of (", s)
+        if domain == "math_ml_paper":
+            s = re.sub(r"\s*/\s*", " over ", s)
+            s = re.sub(r"\)\s*([A-Z])\b", r"), times \1", s)
         s = s.translate(_SUBSCRIPT_MAP).translate(_SUPERSCRIPT_MAP)
         for sym, spoken_sym in _GREEK_AND_MATH.items():
             if sym in s:
@@ -541,7 +655,10 @@ class NLPNormalizer:
             )
             if match:
                 trailing = tok[len(tok.rstrip(",;:!?")) :]
-                # Keep trailing period only if not an abbreviation dot
+                # Keep trailing sentence period when an abbreviation ends a clause (e.g., '23.49 DR. Nov 04')
+                if not trailing and tok.endswith(".") and match.entry.id not in {"med_dr_title", "med_tab"}:
+                    if idx == len(raw_tokens) - 1 or raw_tokens[idx + 1][:1].isupper():
+                        trailing = "."
                 spoken_tok = match.entry.spoken_form + trailing
                 if match.entry.spoken_form.lower() != tok.rstrip(".,;:!?").lower():
                     tagged.append(TaggedSpan(tok, "RAG_EXPANSION", match.entry.spoken_form))
@@ -606,6 +723,17 @@ class NLPNormalizer:
             context_windows=risk_context_map,
         )
 
+        # Build REST-safe TTS script: natural punctuation pauses (no <break> tags that REST reads literally)
+        # plus RAG phonetic respellings for hard names/acronyms
+        tts_clauses = [
+            sent if sent.endswith((".", "!", "?", ";", ":")) else f"{sent}."
+            for sent in normalized_sentences
+        ]
+        tts_script = " ".join(tts_clauses)
+        for term, hint in sorted(pronunciation_hints.items(), key=lambda kv: len(kv[0]), reverse=True):
+            if term and hint:
+                tts_script = re.sub(rf"(?<!\w){re.escape(term)}(?!\w)", hint, tts_script)
+
         # Deduplicate critical entities while preserving order
         seen: set[str] = set()
         unique_entities: list[str] = []
@@ -621,6 +749,7 @@ class NLPNormalizer:
             normalized_sentences=normalized_sentences,
             spoken_script=spoken_script,
             ssml_script=ssml_script,
+            tts_script=tts_script,
             tagged_spans=tagged,
             pronunciation_hints=pronunciation_hints,
             critical_entities=unique_entities,
