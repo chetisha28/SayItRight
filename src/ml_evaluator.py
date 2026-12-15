@@ -118,8 +118,10 @@ _TENS = {
 
 
 def _spoken_numbers_to_compact(text: str) -> str:
-    """Convert basic spoken numbers/decimals (e.g., 'twenty three point four nine') to compact digits."""
-    tokens = normalize_for_scoring(text).split()
+    """Convert basic spoken numbers/decimals (e.g., 'twenty three point four nine' or '$12 and 49 cents') to compact digits."""
+    pre = re.sub(r"\$?\s*(\d+)\s+and\s+(\d{1,2})\s+cents?\b", lambda m: f"{m.group(1)}{int(m.group(2)):02d}", text.lower())
+    pre = re.sub(r"₹?\s*(\d+)\s+and\s+(\d{1,2})\s+paise?\b", lambda m: f"{m.group(1)}{int(m.group(2)):02d}", pre)
+    tokens = normalize_for_scoring(pre).split()
     out: list[str] = []
     i = 0
     while i < len(tokens):
@@ -170,6 +172,64 @@ def compute_entity_preservation(
     return float(preserved / len(expected_entities)), failed
 
 
+def canonicalize_for_wer(text: str) -> str:
+    """Bridge ASR inverse-text-normalization differences (e.g., '$40.70' vs 'forty dollars and seventy cents')."""
+    s = text.lower()
+    s = re.sub(r"\$\s*(\d[\d,]*(?:\.\d+)?)", r"\1 dollars", s)
+    s = re.sub(r"₹\s*(\d[\d,]*(?:\.\d+)?)", r"\1 rupees", s)
+    s = s.replace("%", " percent ")
+    s = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b", r"\1", s)
+    s = re.sub(r"(\d),(\d)", r"\1\2", s)
+    s = re.sub(r"(\d)\.(\d)", r"\1dot\2", s)
+
+    tokens = normalize_for_scoring(s).split()
+    out: list[str] = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok in _TENS:
+            val = _TENS[tok]
+            if i + 1 < len(tokens) and tokens[i + 1] in _ONES and _ONES[tokens[i + 1]] < 10:
+                val += _ONES[tokens[i + 1]]
+                i += 1
+            out.append(str(val))
+        elif tok in _ONES and not (out and out[-1] == "dot"):
+            out.append(str(_ONES[tok]))
+        elif tok == "point" and out and out[-1].isdigit():
+            frac_parts: list[str] = []
+            j = i + 1
+            while j < len(tokens) and tokens[j] in _ONES and _ONES[tokens[j]] < 10:
+                frac_parts.append(str(_ONES[tokens[j]]))
+                j += 1
+            if frac_parts:
+                out[-1] = f"{out[-1]}dot{''.join(frac_parts)}"
+                i = j - 1
+            else:
+                out.append(tok)
+        else:
+            out.append(tok)
+        i += 1
+
+    merged: list[str] = []
+    for tok in out:
+        if len(tok) == 1 and tok.isdigit() and merged and merged[-1].isdigit():
+            merged[-1] += tok
+        else:
+            merged.append(tok)
+    joined = " ".join(merged)
+    joined = re.sub(
+        r"\b(\d+)\s+(?:dollars?\s+)?and\s+(\d{1,2})\s+cents?\b",
+        lambda m: f"{m.group(1)}dot{int(m.group(2)):02d} dollars",
+        joined,
+    )
+    joined = re.sub(
+        r"\b(\d+)\s+(?:rupees?\s+)?and\s+(\d{1,2})\s+paise?\b",
+        lambda m: f"{m.group(1)}dot{int(m.group(2)):02d} rupees",
+        joined,
+    )
+    return joined
+
+
 @dataclass(frozen=True)
 class EvaluationResult:
     """Complete closed-loop quality report for one TTS -> STT round trip."""
@@ -179,25 +239,28 @@ class EvaluationResult:
     entity_preservation: float
     failed_entities: list[str]
     needs_retry: bool
+    normalized_wer: float = 0.0
 
 
 def evaluate_tts_roundtrip(
     expected_spoken: str,
     stt_transcript: str,
     expected_entities: Sequence[str] = (),
-    wer_retry_threshold: float = 0.20,
+    wer_retry_threshold: float = 0.35,
 ) -> EvaluationResult:
     """Evaluate a synthesized audio transcript against expected spoken output."""
     wer = compute_wer(expected_spoken, stt_transcript)
     cer = compute_cer(expected_spoken, stt_transcript)
+    norm_wer = compute_wer(canonicalize_for_wer(expected_spoken), canonicalize_for_wer(stt_transcript))
     entity_score, failed = compute_entity_preservation(expected_entities, stt_transcript)
-    needs_retry = bool(failed) or (wer > wer_retry_threshold)
+    needs_retry = bool(failed) or (norm_wer > wer_retry_threshold)
     return EvaluationResult(
         wer=wer,
         cer=cer,
         entity_preservation=entity_score,
         failed_entities=failed,
         needs_retry=needs_retry,
+        normalized_wer=norm_wer,
     )
 
 

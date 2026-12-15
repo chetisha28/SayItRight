@@ -465,7 +465,7 @@
       "term": "non-GAAP",
       "aliases": ["GAAP"],
       "domain": "finance_bank",
-      "spoken_form": "non-gap",
+      "spoken_form": "non-GAAP",
       "phonetic_hint": "non gap",
       "usage_context": "financial accounting earnings reporting standard",
       "case_sensitive": false
@@ -785,7 +785,7 @@
       "term": "BLEU-4",
       "aliases": ["BLEU"],
       "domain": "math_ml_paper",
-      "spoken_form": "blue four",
+      "spoken_form": "BLEU four",
       "phonetic_hint": "bloo four",
       "usage_context": "machine translation evaluation metric WMT14",
       "case_sensitive": false
@@ -905,7 +905,7 @@
       "term": "pytest",
       "aliases": [],
       "domain": "code_cli_api",
-      "spoken_form": "pie test",
+      "spoken_form": "pytest",
       "phonetic_hint": "pie-test",
       "usage_context": "Python test runner CLI command",
       "case_sensitive": false
@@ -915,7 +915,7 @@
       "term": "uvicorn",
       "aliases": [],
       "domain": "code_cli_api",
-      "spoken_form": "you-vee-corn",
+      "spoken_form": "uvicorn",
       "phonetic_hint": "yoo-vee-korn",
       "usage_context": "ASGI web server CLI command",
       "case_sensitive": false
@@ -925,7 +925,7 @@
       "term": "CUDA",
       "aliases": [],
       "domain": "code_cli_api",
-      "spoken_form": "Coo-da",
+      "spoken_form": "CUDA",
       "phonetic_hint": "koo-dah",
       "usage_context": "NVIDIA GPU compute platform driver",
       "case_sensitive": true
@@ -935,7 +935,7 @@
       "term": "cuDNN",
       "aliases": [],
       "domain": "code_cli_api",
-      "spoken_form": "coo-D-N-N",
+      "spoken_form": "cuDNN",
       "phonetic_hint": "koo dee en en",
       "usage_context": "NVIDIA deep neural network library",
       "case_sensitive": false
@@ -955,7 +955,7 @@
       "term": "JSON",
       "aliases": [],
       "domain": "code_cli_api",
-      "spoken_form": "Jay-son",
+      "spoken_form": "JSON",
       "phonetic_hint": "jay-sun",
       "usage_context": "HTTP API payload format",
       "case_sensitive": true
@@ -965,7 +965,7 @@
       "term": "SHA-256",
       "aliases": [],
       "domain": "code_cli_api",
-      "spoken_form": "shah two fifty-six",
+      "spoken_form": "SHA two fifty-six",
       "phonetic_hint": "shah two fif-tee-six",
       "usage_context": "cryptographic hash checksum digest",
       "case_sensitive": false

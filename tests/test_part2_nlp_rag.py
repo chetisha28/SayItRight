@@ -104,16 +104,41 @@ def test_pdf_mixed_example_and_all_official_passages() -> None:
         assert res.spoken_script, f"Passage {idx + 1} produced empty spoken_script"
         assert res.ssml_script, f"Passage {idx + 1} produced empty ssml_script"
 
-    # Spot-check key passages
+    # Spot-check key passages & regression checks for edge cases
     bank_plan = pipeline.process(passages[0])
     assert "four four seven one" in bank_plan.spoken_script
     assert "Amazon dot com marketplace" in bank_plan.spoken_script
-    assert "debit" in bank_plan.spoken_script
-    assert "credit" in bank_plan.spoken_script
+    assert "debit." in bank_plan.spoken_script
+    assert "credit." in bank_plan.spoken_script
+    assert "October 4th" not in bank_plan.spoken_script
+    assert "payroll October" in bank_plan.spoken_script
+    assert "April" not in bank_plan.spoken_script
+    assert "four thousand eight hundred fifty" in bank_plan.spoken_script
+    assert "thirty-six point nine nine percent" in bank_plan.spoken_script
 
     names_plan = pipeline.process(passages[6])
     assert "Nguyễn" in names_plan.pronunciation_hints
     assert "Łódź" in names_plan.pronunciation_hints
+
+    # Verify version numbers, paths, clean script vs phonetic hints, scaled numbers, and range dashes
+    cuda_plan = pipeline.process(passages[18])
+    assert "five hundred fifty dot fifty-four dot fifteen" in cuda_plan.spoken_script
+    assert "nine dot one dot zero" in cuda_plan.spoken_script
+    assert "CUDA" in cuda_plan.spoken_script and "Coo-da" not in cuda_plan.spoken_script
+    assert cuda_plan.pronunciation_hints.get("CUDA") == "koo-dah"
+    assert "slash dev slash nvidia0." in cuda_plan.spoken_script
+
+    earnings_plan = pipeline.process(passages[23])
+    assert "one thousand nineteen point four million" in earnings_plan.spoken_script
+    assert "one point nine five billion dollars to two point zero five billion dollars" in earnings_plan.spoken_script
+
+    math_plan = pipeline.process(passages[9])
+    assert "p theta(y|x)" in math_plan.spoken_script
+    assert "one hundred thousand steps" in math_plan.spoken_script
+
+    dentist_plan = pipeline.process(passages[28])
+    assert "with Doctor Nwachukwu-Ferreira" in dentist_plan.spoken_script
+    assert "approximately twenty-five dollars" in dentist_plan.spoken_script
 
     # Also verify all 10 conversation turns normalize cleanly
     convs = [

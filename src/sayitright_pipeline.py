@@ -19,13 +19,13 @@ from src.rag_glossary import GlossaryEntry, HybridGlossaryRAG
 _DEFAULT_TRAIN_PATH = Path(__file__).resolve().parent.parent / "data" / "ml_domain_train.jsonl"
 
 DOMAIN_VOICE_PROFILES: dict[str, dict[str, object]] = {
-    "finance_bank": {"style": "precise_financial", "speed": 0.95, "pause_ms": 350},
-    "medical_rx": {"style": "calm_clinical", "speed": 0.92, "pause_ms": 400},
-    "travel_booking": {"style": "clear_concierge", "speed": 0.96, "pause_ms": 350},
-    "names_places": {"style": "warm_articulate", "speed": 0.93, "pause_ms": 350},
-    "math_ml_paper": {"style": "crisp_academic", "speed": 0.94, "pause_ms": 350},
-    "code_cli_api": {"style": "crisp_technical", "speed": 0.96, "pause_ms": 300},
-    "general_mixed": {"style": "natural_conversational", "speed": 1.0, "pause_ms": 300},
+    "finance_bank": {"style": "precise_financial", "speed": 0.95, "pause_ms": 350, "padding_bonus": 0.6},
+    "medical_rx": {"style": "calm_clinical", "speed": 0.92, "pause_ms": 400, "padding_bonus": 0.8},
+    "travel_booking": {"style": "clear_concierge", "speed": 0.96, "pause_ms": 350, "padding_bonus": 0.4},
+    "names_places": {"style": "warm_articulate", "speed": 0.93, "pause_ms": 350, "padding_bonus": 0.8},
+    "math_ml_paper": {"style": "crisp_academic", "speed": 0.94, "pause_ms": 350, "padding_bonus": 0.6},
+    "code_cli_api": {"style": "crisp_technical", "speed": 0.96, "pause_ms": 300, "padding_bonus": 0.4},
+    "general_mixed": {"style": "natural_conversational", "speed": 1.0, "pause_ms": 300, "padding_bonus": 0.0},
 }
 
 
@@ -39,6 +39,7 @@ class SpeechPlan:
     voice_profile: dict[str, object]
     spoken_script: str
     ssml_script: str
+    tts_script: str
     pronunciation_hints: dict[str, str]
     critical_entities: list[str]
 
@@ -126,6 +127,7 @@ class SayItRightPipeline:
             voice_profile=voice_profile,
             spoken_script=normalized.spoken_script,
             ssml_script=normalized.ssml_script,
+            tts_script=normalized.tts_script,
             pronunciation_hints=normalized.pronunciation_hints,
             critical_entities=normalized.critical_entities,
         )

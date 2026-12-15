@@ -25,8 +25,7 @@ from sklearn.pipeline import FeatureUnion
 _DEFAULT_GLOSSARY_PATH = Path(__file__).resolve().parent.parent / "data" / "glossaries.json"
 _SIMPLE_TOK_RE = re.compile(r"[A-Za-z0-9_./*+-]+|[^\s\w]", re.UNICODE)
 _STREET_BEFORE_DR_RE = re.compile(
-    r"\b(?:Oak|Elm|Pine|Maple|Main|Market|Park|Cedar|Lake|Hill|First|Second|Third|[A-Z][a-z]+)\s+Dr\.?(?:\s|$|,)",
-    re.IGNORECASE,
+    r"(?:\b(?:Oak|Elm|Pine|Maple|Main|Market|Park|Cedar|Lake|Hill|Sunset|Broadway)\s+Dr\.?(?:\s|$|,)|\b\d+\s+[A-Z][a-z]+\s+Dr\.?(?:\s|$|,))"
 )
 _AMOUNT_BEFORE_DR_RE = re.compile(
     r"(?:[$₹€£]?\d[\d,]*(?:\.\d+)?|\b(?:rupees?|dollars?|euros?|pounds?|paise|cents?))\s+DR\.?(?:\s|$|,)",
