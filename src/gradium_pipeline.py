@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -45,7 +46,7 @@ class TTSResponse:
 class ABComparisonRow:
     """Side-by-side Baseline (Raw) vs SayItRight comparison for one passage."""
 
-    passage_id: int
+    passage_id: int | str
     domain: str
     raw_text: str
     spoken_script: str
@@ -211,8 +212,10 @@ def run_ab_benchmark(
     out_dir.mkdir(parents=True, exist_ok=True)
     rows: list[ABComparisonRow] = []
 
-    for item in passages:
-        pid = int(item["id"])
+    for idx, item in enumerate(passages, start=1):
+        raw_id = item.get("id", idx)
+        pid: int | str = raw_id if isinstance(raw_id, (int, str)) else idx
+        pid_slug = f"{pid:02d}" if isinstance(pid, int) else re.sub(r"[^A-Za-z0-9_-]+", "_", str(pid))
         raw_text = str(item["text"])
         plan: SpeechPlan = pipeline.process(raw_text)
 
@@ -231,8 +234,8 @@ def run_ab_benchmark(
             max_retries=1 if enable_retry else 0,
         )
 
-        raw_wav = out_dir / f"passage_{pid:02d}_raw.wav"
-        enh_wav = out_dir / f"passage_{pid:02d}_sayitright.wav"
+        raw_wav = out_dir / f"passage_{pid_slug}_raw.wav"
+        enh_wav = out_dir / f"passage_{pid_slug}_sayitright.wav"
         raw_wav.write_bytes(raw_tts.audio_bytes)
         enh_wav.write_bytes(enh_tts.audio_bytes)
 

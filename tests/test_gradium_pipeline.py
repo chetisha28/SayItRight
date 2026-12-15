@@ -88,8 +88,10 @@ def test_gradium_ndjson_asr_and_retry_loop(tmp_path: Path) -> None:
             ],
         ),
     ):
-        rows = run_ab_benchmark([{"id": 1, "text": "Account ending 4471."}], pipe, client, audio_dir=tmp_path)
+        rows = run_ab_benchmark([{"id": "inv-001", "text": "Account ending 4471."}], pipe, client, audio_dir=tmp_path)
         assert len(rows) == 1
+        assert rows[0].passage_id == "inv-001"
+        assert rows[0].raw_audio_path.endswith("passage_inv-001_raw.wav")
         findings = extract_top_findings(rows)
         assert findings[0]["Gradium session ID"] == "raw_s1"
 
