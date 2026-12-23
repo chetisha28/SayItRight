@@ -180,4 +180,59 @@ export interface RunsListResponse {
   runs: RunSummary[];
 }
 
+export type InputMethod = "text" | "pdf" | "image" | "document";
+
+export interface ExtractedSection {
+  index: number;
+  label: string;
+  text: string;
+  extraction_method: string;
+  confidence: number | null;
+  warnings: string[];
+  preview_url: string | null;
+}
+
+export interface DocumentExtractResponse {
+  document_id: string;
+  filename: string;
+  file_type: "pdf" | "image" | "docx" | "txt" | string;
+  status: "ready" | "warning" | "empty";
+  extracted_text: string;
+  sections: ExtractedSection[];
+  warnings: string[];
+  file_url: string | null;
+  max_pdf_pages: number;
+}
+
+export interface DocumentProcessRequest {
+  document_id?: string | null;
+  sections?: { index: number; label: string; text: string }[];
+  selected_indices?: number[] | null;
+  override_text?: string | null;
+  locale: LocaleOption;
+  domain_override?: string | null;
+  save_history?: boolean;
+}
+
+export interface ProcessedSectionResult {
+  index: number;
+  label: string;
+  original_text: string;
+  spoken_script: string;
+  tts_script: string;
+  resolved_domain: string;
+  pronunciation_hints: Record<string, string>;
+  critical_entities: string[];
+  tagged_spans: TaggedSpan[];
+}
+
+export interface DocumentProcessResponse {
+  document_id: string | null;
+  history_id: string | null;
+  filename: string;
+  file_type: string;
+  analysis: AnalyzeResponse;
+  sections: ProcessedSectionResult[];
+}
+
 export type PageId = "home" | "pronunciations" | "history" | "help";

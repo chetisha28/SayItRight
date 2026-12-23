@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Download,
+  FileText,
+  FileUp,
+  Image as ImageIcon,
+  Keyboard,
   Loader2,
   Pause,
   Play,
@@ -9,6 +13,7 @@ import {
 } from "lucide-react";
 import type {
   AnalyzeResponse,
+  InputMethod,
   LocaleOption,
   PageId,
   SynthesizeResponse,
@@ -23,9 +28,44 @@ import {
   AdvancedDetails,
   type AudioSettingsState,
 } from "../components/AdvancedDetails";
+import { DocumentWorkflow } from "../components/DocumentWorkflow";
 import { CopyButton, SurfaceCard } from "../components/ui";
 
+const INPUT_OPTIONS: {
+  id: InputMethod;
+  label: string;
+  sublabel: string;
+  icon: typeof Keyboard;
+}[] = [
+  {
+    id: "text",
+    label: "Type or Paste Text",
+    sublabel: "Write or paste words",
+    icon: Keyboard,
+  },
+  {
+    id: "pdf",
+    label: "Upload PDF",
+    sublabel: "Regular or scanned PDF",
+    icon: FileText,
+  },
+  {
+    id: "image",
+    label: "Upload Image",
+    sublabel: "Photo or screenshot",
+    icon: ImageIcon,
+  },
+  {
+    id: "document",
+    label: "Upload Document",
+    sublabel: "Word (.docx) or .txt",
+    icon: FileUp,
+  },
+];
+
 interface HomePageProps {
+  inputMethod: InputMethod;
+  onInputMethodChange: (method: InputMethod) => void;
   text: string;
   onTextChange: (value: string) => void;
   locale: LocaleOption;
@@ -45,6 +85,7 @@ interface HomePageProps {
   onImprove: (nextLocale?: LocaleOption, nextDomain?: string) => Promise<void>;
   onListen: () => Promise<void>;
   onClearAll: () => void;
+  onSavedToHistory: () => Promise<void>;
   onNavigate: (page: PageId) => void;
 }
 
@@ -56,6 +97,8 @@ function formatClock(sec: number): string {
 }
 
 export function HomePage({
+  inputMethod,
+  onInputMethodChange,
   text,
   onTextChange,
   locale,
@@ -75,6 +118,7 @@ export function HomePage({
   onImprove,
   onListen,
   onClearAll,
+  onSavedToHistory,
   onNavigate,
 }: HomePageProps) {
   const [sampleIndex, setSampleIndex] = useState(0);
@@ -153,16 +197,67 @@ export function HomePage({
   return (
     <div className="mx-auto max-w-3xl">
       {/* Step 1: Simple Friendly Hero */}
-      <div className="mb-8 text-center">
+      <div className="mb-7 text-center">
         <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Let&apos;s make your text sound right.
+          How would you like to share your text?
         </h1>
         <p className="mt-2.5 text-base text-slate-300">
-          Paste your text and we&apos;ll make it easier to pronounce.
+          Pick one option below and we&apos;ll make it easier to pronounce.
         </p>
       </div>
 
-      {/* Step 1 & 2: Input Card */}
+      {/* Four Simple Input Options */}
+      <div
+        role="tablist"
+        aria-label="Choose how to provide your text"
+        className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4"
+      >
+        {INPUT_OPTIONS.map(({ id, label, sublabel, icon: Icon }) => {
+          const active = inputMethod === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onInputMethodChange(id)}
+              className={`flex flex-col items-start rounded-2xl border p-3.5 text-left transition ${
+                active
+                  ? "border-indigo-400 bg-indigo-600/15 text-white"
+                  : "border-white/10 bg-[#121826] text-slate-300 hover:border-white/25 hover:text-white"
+              }`}
+            >
+              <Icon
+                className={`mb-2 h-5 w-5 ${
+                  active ? "text-indigo-300" : "text-slate-400"
+                }`}
+              />
+              <span className="text-sm font-semibold leading-snug">{label}</span>
+              <span className="mt-0.5 text-xs text-slate-400">{sublabel}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* File Upload Modes (PDF / Image / Document) */}
+      {inputMethod !== "text" ? (
+        <DocumentWorkflow
+          key={inputMethod}
+          mode={inputMethod}
+          locale={locale}
+          onLocaleChange={onLocaleChange}
+          domainOverride={domainOverride}
+          onDomainOverrideChange={onDomainOverrideChange}
+          availableDomains={availableDomains}
+          gradiumConfigured={gradiumConfigured}
+          audioSettings={audioSettings}
+          onAudioSettingsChange={onAudioSettingsChange}
+          onSavedToHistory={onSavedToHistory}
+          onNavigate={onNavigate}
+        />
+      ) : (
+        <>
+          {/* Type or Paste Text Card */}
       <SurfaceCard className="p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <label
@@ -448,6 +543,8 @@ export function HomePage({
             onNavigate={onNavigate}
           />
         </div>
+      )}
+        </>
       )}
     </div>
   );

@@ -35,8 +35,13 @@ class Settings:
         default_factory=lambda: REPO_ROOT / "artifacts" / "custom_pronunciations.json"
     )
     audio_dir: Path = field(default_factory=lambda: REPO_ROOT / "artifacts" / "audio_runs")
+    temp_docs_dir: Path = field(default_factory=lambda: REPO_ROOT / "artifacts" / "temp_documents")
     default_locale: str = "en-IN"
     max_text_length: int = 10000
+    max_upload_bytes: int = 15 * 1024 * 1024
+    max_pdf_pages: int = 25
+    max_images_per_upload: int = 10
+    document_retention_seconds: int = 1800
     cors_origins: list[str] = field(
         default_factory=lambda: _parse_cors_origins(os.getenv("SAYITRIGHT_CORS_ORIGINS"))
     )

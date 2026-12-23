@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.config import Settings
 from backend.database import DatabaseManager
 from backend.routes import router
+from backend.services.documents import DocumentService
 from backend.services.gradium_service import GradiumService
 from backend.services.pipeline_service import PipelineService
 
@@ -27,12 +28,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         db = DatabaseManager(cfg.db_path)
         pipeline_service = PipelineService(settings=cfg, db=db)
         gradium_service = GradiumService(settings=cfg, pipeline_service=pipeline_service, db=db)
+        document_service = DocumentService(settings=cfg, pipeline_service=pipeline_service)
 
         application.state.settings = cfg
         application.state.db = db
         application.state.pipeline_service = pipeline_service
         application.state.gradium_service = gradium_service
-        yield
+        application.state.document_service = document_service
+        try:
+            yield
+        finally:
+            document_service.clear_all_temp_files()
 
     application = FastAPI(
         title="SayItRight API",

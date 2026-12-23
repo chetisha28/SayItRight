@@ -11,6 +11,7 @@ import type {
   CustomPronunciationPayload,
   GlossaryEntry,
   HealthResponse,
+  InputMethod,
   LocaleOption,
   PageId,
   RunSummary,
@@ -27,6 +28,7 @@ const NAV_ITEMS: { id: PageId; label: string }[] = [
 
 export function App() {
   const [activePage, setActivePage] = useState<PageId>("home");
+  const [inputMethod, setInputMethod] = useState<InputMethod>("text");
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [connectionWarning, setConnectionWarning] = useState<string | null>(null);
 
@@ -158,6 +160,7 @@ export function App() {
   };
 
   const handleOpenSavedSession = async (run: RunSummary) => {
+    setInputMethod("text");
     setText(run.input_text);
     const savedLocale: LocaleOption = run.locale === "en-US" ? "en-US" : "en-IN";
     setLocale(savedLocale);
@@ -242,6 +245,7 @@ export function App() {
   };
 
   const handleUseHelpSample = (sampleText: string) => {
+    setInputMethod("text");
     setText(sampleText);
     setAnalysis(null);
     setSynthResult(null);
@@ -313,6 +317,8 @@ export function App() {
 
         {activePage === "home" && (
           <HomePage
+            inputMethod={inputMethod}
+            onInputMethodChange={setInputMethod}
             text={text}
             onTextChange={setText}
             locale={locale}
@@ -332,6 +338,7 @@ export function App() {
             onImprove={handleImprove}
             onListen={handleListen}
             onClearAll={handleClearAll}
+            onSavedToHistory={loadRuns}
             onNavigate={setActivePage}
           />
         )}

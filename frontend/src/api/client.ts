@@ -3,6 +3,9 @@ import type {
   AnalyzeResponse,
   CustomPronunciationPayload,
   CustomPronunciationResponse,
+  DocumentExtractResponse,
+  DocumentProcessRequest,
+  DocumentProcessResponse,
   ExamplesResponse,
   GlossaryListResponse,
   HealthResponse,
@@ -135,6 +138,68 @@ export const api = {
   ): Promise<{ deleted: boolean; id: string }> {
     return requestJson<{ deleted: boolean; id: string }>(
       `/api/history/${encodeURIComponent(runId)}`,
+      { method: "DELETE" }
+    );
+  },
+
+  extractDocuments(
+    files: File[],
+    onProgress?: (percent: number) => void
+  ): Promise<DocumentExtractResponse> {
+    return new Promise((resolve, reject) => {
+      const formData = new FormData();
+      for (const file of files) {
+        formData.append("files", file);
+      }
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/documents/extract");
+
+      xhr.upload.onprogress = (evt) => {
+        if (evt.lengthComputable && onProgress) {
+          onProgress(Math.min(100, Math.round((evt.loaded / evt.total) * 100)));
+        }
+      };
+
+      xhr.onload = () => {
+        let parsed: Record<string, unknown> | null = null;
+        try {
+          parsed = JSON.parse(xhr.responseText) as Record<string, unknown>;
+        } catch {
+          parsed = null;
+        }
+        if (xhr.status >= 200 && xhr.status < 300 && parsed) {
+          resolve(parsed as unknown as DocumentExtractResponse);
+          return;
+        }
+        const detail =
+          typeof parsed?.detail === "string"
+            ? parsed.detail
+            : `Upload failed (${xhr.status})`;
+        reject(new ApiError(xhr.status, detail));
+      };
+
+      xhr.onerror = () => {
+        reject(new TypeError("Network error while uploading file."));
+      };
+
+      xhr.send(formData);
+    });
+  },
+
+  processDocument(
+    payload: DocumentProcessRequest
+  ): Promise<DocumentProcessResponse> {
+    return requestJson<DocumentProcessResponse>("/api/documents/process", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteDocument(
+    documentId: string
+  ): Promise<{ deleted: boolean; document_id: string }> {
+    return requestJson<{ deleted: boolean; document_id: string }>(
+      `/api/documents/${encodeURIComponent(documentId)}`,
       { method: "DELETE" }
     );
   },

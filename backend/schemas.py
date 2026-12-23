@@ -224,3 +224,67 @@ class RunSummarySchema(BaseModel):
 class RunsListResponse(BaseModel):
     total: int
     runs: list[RunSummarySchema]
+
+
+class ExtractedSectionSchema(BaseModel):
+    index: int
+    label: str
+    text: str
+    extraction_method: str
+    confidence: float | None = None
+    warnings: list[str] = Field(default_factory=list)
+    preview_url: str | None = None
+
+
+class DocumentExtractResponse(BaseModel):
+    document_id: str
+    filename: str
+    file_type: str
+    status: Literal["ready", "warning", "empty"]
+    extracted_text: str
+    sections: list[ExtractedSectionSchema]
+    warnings: list[str] = Field(default_factory=list)
+    file_url: str | None = None
+    max_pdf_pages: int = 25
+
+
+class DocumentSectionInput(BaseModel):
+    index: int
+    label: str
+    text: str
+
+
+class DocumentProcessRequest(BaseModel):
+    document_id: str | None = None
+    sections: list[DocumentSectionInput] = Field(default_factory=list)
+    selected_indices: list[int] | None = None
+    override_text: str | None = None
+    locale: Literal["en-IN", "en-US"] = "en-IN"
+    domain_override: str | None = None
+    save_history: bool = True
+
+    @field_validator("domain_override")
+    @classmethod
+    def _check_doc_domain(cls, value: str | None) -> str | None:
+        return _validate_domain_value(value)
+
+
+class ProcessedSectionResult(BaseModel):
+    index: int
+    label: str
+    original_text: str
+    spoken_script: str
+    tts_script: str
+    resolved_domain: str
+    pronunciation_hints: dict[str, str]
+    critical_entities: list[str]
+    tagged_spans: list[TaggedSpanSchema]
+
+
+class DocumentProcessResponse(BaseModel):
+    document_id: str | None = None
+    history_id: str | None = None
+    filename: str
+    file_type: str
+    analysis: AnalyzeResponse
+    sections: list[ProcessedSectionResult]

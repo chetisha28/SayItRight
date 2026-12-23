@@ -19,6 +19,9 @@
   - Optional Raw-vs-Enhanced A/B TTS + ASR round-trip comparison via Gradium REST endpoints (`us` / `eu`).
   - Computes Raw WER, Normalized WER, CER, Entity Preservation, and Failed Entities, with automatic retry (`synthesize_with_retry_detailed`) selecting the stronger attempt.
   - Strict server-side key isolation: `GRADIUM_API_KEY` is never exposed to the browser, and live API calls only execute when explicitly triggered by the user.
+- **Multi-Format Input Extraction (`backend/services/documents/`)**
+  - Supports **Type/Paste Text**, **PDF** (selectable text + table extraction + scanned-page RapidOCR fallback), **Images** (JPG, JPEG, PNG, WEBP via RapidOCR with reading-order reconstruction and low-confidence warnings), **Word (`.docx`)**, and **Plain Text (`.txt`)**.
+  - Temporary upload storage with automatic TTL cleanup and manual deletion (`DELETE /api/documents/{document_id}`), editable extraction preview, and page-wise/section-wise listening.
 - **Persistent SQLite History & Modern Web UI (`backend/`, `frontend/`)**
   - React + TypeScript + Vite + Tailwind CSS interface with 4 simple views (**Home**, **My Pronunciations**, **History**, and **Help**) plus collapsible advanced details.
 
@@ -51,7 +54,8 @@ SayItRight/
 │   ├── schemas.py              # Pydantic v2 request/response schemas
 │   └── services/
 │       ├── pipeline_service.py # Singleton SayItRightPipeline + RAG sync
-│       └── gradium_service.py  # Gradium TTS/ASR + round-trip eval + WAV store
+│       ├── gradium_service.py  # Gradium TTS/ASR + round-trip eval + WAV store
+│       └── documents/          # PDF, OCR, DOCX, TXT extractors & validator
 ├── frontend/                   # React + TypeScript + Vite + Tailwind frontend
 │   ├── src/api/client.ts       # Centralized typed HTTP client
 │   ├── src/types/sayitright.ts # Shared API TypeScript interfaces
@@ -68,23 +72,6 @@ SayItRight/
 
 ---
 
-## Screenshots
-
-> Add captured screenshots to `docs/screenshots/` and replace the placeholders below before publishing.
-
-| Home (Text Input & Results) | Optional Expandable Details |
-| --- | --- |
-| `![Home](docs/screenshots/home.png)` | `![More Details](docs/screenshots/details.png)` |
-
-| My Pronunciations | History |
-| --- | --- |
-| `![My Pronunciations](docs/screenshots/pronunciations.png)` | `![History](docs/screenshots/history.png)` |
-
-| Help & Examples | |
-| --- | --- |
-| `![Help](docs/screenshots/help.png)` | |
-
----
 
 ## Setup Instructions
 
@@ -184,18 +171,6 @@ npm run build
 
 ---
 
-## Deployment Configuration
-
-- **Backend (FastAPI + Uvicorn):**
-  - Serve `backend.main:app` with multiple workers only if SQLite is mounted safely, or run a single worker (`uvicorn backend.main:app --host 0.0.0.0 --port 8000`) since `SayItRightPipeline` initializes once in process memory during lifespan startup and `artifacts/sayitright.db` uses an in-process thread lock.
-  - Inject `GRADIUM_API_KEY` and `SAYITRIGHT_CORS_ORIGINS` as platform environment secrets (never prefixed with `VITE_`).
-  - Mount a persistent volume at `artifacts/` if deploying inside containers so `sayitright.db` and `audio_runs/*.wav` survive container restarts.
-- **Frontend (Static Bundle):**
-  - Build static assets via `cd frontend && npm run build` (outputs to `frontend/dist/`).
-  - Configure your reverse proxy (Nginx, Caddy, etc.) to serve `frontend/dist/` and forward `/api/*` to the FastAPI backend so all API requests remain same-origin without exposing backend secrets.
-
----
-
 ## API Documentation
 
 Interactive OpenAPI docs are available when running the backend at `http://127.0.0.1:8000/docs`.
@@ -215,3 +190,9 @@ Interactive OpenAPI docs are available when running the backend at `http://127.0
 | `DELETE` | `/api/history/{run_id}` | Delete a persisted session and any stored WAV files. |
 | `GET` | `/api/runs` | List synthesis/analysis runs (`?limit=`, `?mode=`). |
 | `GET` | `/api/audio/{run_id}/{kind}` | Stream stored WAV audio (`kind` = `enhanced` or `raw`). |
+| `POST` | `/api/documents/extract` | Upload & validate PDF, JPG/PNG/WEBP images, DOCX, or TXT (`multipart/form-data`) and extract editable sections/pages with warnings. |
+| `POST` | `/api/documents/process` | Run edited or selected document sections through `SayItRightPipeline.process()`. |
+| `GET` | `/api/documents/{document_id}` | Retrieve an active temporary document session. |
+| `DELETE` | `/api/documents/{document_id}` | Delete temporary uploaded files and previews immediately. |
+| `GET` | `/api/documents/{document_id}/preview/{section_index}` | Stream rendered page or image preview (`X-Content-Type-Options: nosniff`). |
+| `GET` | `/api/documents/{document_id}/file` | View original uploaded file. |

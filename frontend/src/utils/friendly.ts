@@ -105,9 +105,12 @@ export function summarizeImprovements(analysis: AnalyzeResponse): string {
 
 export function friendlyErrorMessage(
   err: unknown,
-  context: "analyze" | "audio" | "glossary" | "history" | "general" = "general"
+  context: "analyze" | "audio" | "glossary" | "history" | "document" | "general" = "general"
 ): string {
   if (err instanceof ApiError) {
+    if (err.status === 400 && context === "document") {
+      return err.detail;
+    }
     if (err.status === 409) {
       return "You already have a saved pronunciation for that word.";
     }
@@ -115,6 +118,9 @@ export function friendlyErrorMessage(
       return "Built-in words can't be edited or removed.";
     }
     if (err.status === 422) {
+      if (context === "document" && err.detail && !err.detail.includes("Field")) {
+        return err.detail;
+      }
       return "Please check what you typed and try again.";
     }
     if (err.status === 503) {
@@ -127,11 +133,17 @@ export function friendlyErrorMessage(
       return "We couldn't create the audio right now. Please try again in a moment.";
     }
     if (err.status >= 500) {
+      if (context === "document") {
+        return "We couldn't read that file right now. Please check the file or try another one.";
+      }
       return context === "audio"
         ? "We couldn't create audio right now. Please try again."
         : "We couldn't process your text right now. Please try again.";
     }
     if (err.status === 404) {
+      if (context === "document") {
+        return "That uploaded file timed out. Please upload it again.";
+      }
       return "That item could not be found. It may have already been removed.";
     }
   }
@@ -140,6 +152,9 @@ export function friendlyErrorMessage(
     return "We couldn't reach SayItRight right now. Please make sure the app is running and try again.";
   }
 
+  if (context === "document") {
+    return "We couldn't read that file cleanly. Please try another file or type your text.";
+  }
   if (context === "audio") {
     return "We couldn't create audio right now. Please try again.";
   }
