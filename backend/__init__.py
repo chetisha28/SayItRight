@@ -1,0 +1,1 @@
+"""SayItRight FastAPI backend package."""

@@ -6,11 +6,14 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from src.gradium_pipeline import (
     GradiumClientWrapper,
     extract_top_findings,
     run_ab_benchmark,
     synthesize_with_retry,
+    synthesize_with_retry_detailed,
 )
 from src.ml_evaluator import canonicalize_for_wer, evaluate_tts_roundtrip
 from src.sayitright_pipeline import SayItRightPipeline
@@ -134,3 +137,41 @@ def test_enhanced_nlp_medical_math_invoice_and_tts_script() -> None:
     res = evaluate_tts_roundtrip("forty dollars and seventy cents", "$40.70", expected_entities=["40.70"])
     assert res.normalized_wer == 0.0
     assert res.entity_preservation == 1.0
+
+
+def test_gradium_validation_and_retry_selection() -> None:
+    client = GradiumClientWrapper(api_key="test_key_only")
+
+    bad_wav = MagicMock(status_code=200, content=b"<html>not wav</html>", raise_for_status=MagicMock())
+    with patch("src.gradium_pipeline.requests.post", return_value=bad_wav):
+        with pytest.raises(ValueError, match="invalid WAV"):
+            client.synthesize("Hello", output_format="wav")
+
+    bad_json = MagicMock(status_code=200, text="not-json", headers={"Content-Type": "application/json"}, raise_for_status=MagicMock())
+    with patch("src.gradium_pipeline.requests.post", return_value=bad_json):
+        with pytest.raises(ValueError, match="malformed JSON"):
+            client.transcribe(b"RIFFwav")
+
+    pipe = SayItRightPipeline(default_locale="en-IN")
+    plan = pipe.process("Account ending 4471")
+    with (
+        patch.object(
+            client,
+            "synthesize",
+            side_effect=[
+                MagicMock(audio_bytes=b"RIFF1", session_id="s_init", residency="us", status_code=200),
+                MagicMock(audio_bytes=b"RIFF2", session_id="s_retry", residency="us", status_code=200),
+            ],
+        ) as mock_synth,
+        patch.object(
+            client,
+            "transcribe",
+            side_effect=["Account ending 4479", "Account ending 4479 bad extra words"],
+        ),
+    ):
+        outcome = synthesize_with_retry_detailed(plan, client)
+        assert outcome.retried is True
+        assert outcome.selected_attempt == "initial"
+        assert outcome.tts.session_id == "s_init"
+        assert outcome.retry_session_id == "s_retry"
+        assert mock_synth.call_args_list[0].kwargs["padding_bonus"] == plan.voice_profile.get("padding_bonus")

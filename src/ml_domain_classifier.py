@@ -20,9 +20,10 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
-from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_validate as sk_cross_validate, train_test_split
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import StandardScaler
+from threadpoolctl import threadpool_limits
 
 DOMAINS = (
     "finance_bank",
@@ -197,15 +198,24 @@ class DomainClassifier:
         self.is_fitted = False
 
     def fit(self, texts: Sequence[str], labels: Sequence[str]) -> "DomainClassifier":
-        self.pipeline.fit(texts, labels)
+        with threadpool_limits(limits=1):
+            self.pipeline.fit(texts, labels)
         self.is_fitted = True
         return self
 
     def cross_validate(self, texts: Sequence[str], labels: Sequence[str], cv: int = 5) -> dict[str, object]:
         """Run stratified k-fold cross-validation and return mean/std F1 and accuracy."""
         splitter = StratifiedKFold(n_splits=cv, shuffle=True, random_state=42)
-        acc_scores = cross_val_score(self.pipeline, texts, labels, cv=splitter, scoring="accuracy")
-        f1_scores = cross_val_score(self.pipeline, texts, labels, cv=splitter, scoring="f1_macro")
+        with threadpool_limits(limits=1):
+            scores = sk_cross_validate(
+                self.pipeline,
+                texts,
+                labels,
+                cv=splitter,
+                scoring=("accuracy", "f1_macro"),
+            )
+        acc_scores = scores["test_accuracy"]
+        f1_scores = scores["test_f1_macro"]
         return {
             "cv_folds": cv,
             "accuracy_mean": float(np.mean(acc_scores)),
@@ -230,8 +240,9 @@ class DomainClassifier:
             random_state=random_state,
         )
         eval_pipe = build_domain_pipeline(random_state=random_state)
-        eval_pipe.fit(X_tr, y_tr)
-        preds = eval_pipe.predict(X_val)
+        with threadpool_limits(limits=1):
+            eval_pipe.fit(X_tr, y_tr)
+            preds = eval_pipe.predict(X_val)
 
         classes = list(eval_pipe.classes_)
         report = {

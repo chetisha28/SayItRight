@@ -10,12 +10,21 @@ venv/
 # Secrets & API keys (NEVER commit Gradium API keys)
 .env
 .env.*
+!.env.example
 
-# Generated audio, models & outputs
+# Generated audio, database, models & outputs
 *.wav
 *.pcm
 *.mp3
+*.db
+*.sqlite
+*.sqlite3
 artifacts/
 outputs/
 models/*.joblib
 .matplotlib/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo

@@ -43,6 +43,21 @@ class TTSResponse:
 
 
 @dataclass(frozen=True)
+class RetrySynthesisOutcome:
+    """Detailed result of enhanced TTS synthesis + closed-loop verification + retry."""
+
+    tts: TTSResponse
+    stt: str
+    eval_result: EvaluationResult
+    retried: bool
+    selected_attempt: str
+    initial_session_id: str
+    initial_eval: EvaluationResult
+    retry_session_id: str | None = None
+    retry_eval: EvaluationResult | None = None
+
+
+@dataclass(frozen=True)
 class ABComparisonRow:
     """Side-by-side Baseline (Raw) vs SayItRight comparison for one passage."""
 
@@ -114,6 +129,10 @@ class GradiumClientWrapper:
             timeout=self.timeout,
         )
         resp.raise_for_status()
+        if not resp.content:
+            raise ValueError("Gradium TTS returned an empty audio payload.")
+        if output_format == "wav" and not resp.content.startswith(b"RIFF"):
+            raise ValueError("Gradium TTS returned invalid WAV audio (missing RIFF header).")
         return TTSResponse(
             audio_bytes=resp.content,
             session_id=resp.headers.get("X-Gradium-Session-Id", ""),
@@ -139,15 +158,18 @@ class GradiumClientWrapper:
             return ""
 
         lines = [line.strip() for line in body.splitlines() if line.strip()]
-        if len(lines) > 1 or "ndjson" in resp.headers.get("Content-Type", "").lower():
-            tokens: list[str] = []
-            for line in lines:
-                event = json.loads(line)
-                if event.get("type") == "text" and isinstance(event.get("text"), str):
-                    tokens.append(event["text"].strip())
-            return " ".join(tok for tok in tokens if tok)
+        try:
+            if len(lines) > 1 or "ndjson" in resp.headers.get("Content-Type", "").lower():
+                tokens: list[str] = []
+                for line in lines:
+                    event = json.loads(line)
+                    if event.get("type") == "text" and isinstance(event.get("text"), str):
+                        tokens.append(event["text"].strip())
+                return " ".join(tok for tok in tokens if tok)
 
-        payload = json.loads(body)
+            payload = json.loads(body)
+        except json.JSONDecodeError as exc:
+            raise ValueError("Gradium ASR returned malformed JSON response.") from exc
         if isinstance(payload, dict):
             if isinstance(payload.get("text"), str):
                 return payload["text"].strip()
@@ -160,28 +182,34 @@ class GradiumClientWrapper:
         return str(payload).strip()
 
 
-def synthesize_with_retry(
+def synthesize_with_retry_detailed(
     plan: SpeechPlan,
     client: GradiumClientWrapper,
     use_tts_script: bool = True,
     max_retries: int = 1,
-) -> tuple[TTSResponse, str, EvaluationResult, bool]:
-    """Synthesize enhanced audio and run closed-loop ASR verification with self-correction retry."""
+) -> RetrySynthesisOutcome:
+    """Synthesize enhanced audio and run closed-loop ASR verification with detailed retry tracking."""
     tts_input = plan.tts_script if use_tts_script else plan.spoken_script
-    best_tts = client.synthesize(tts_input)
-    best_stt = client.transcribe(best_tts.audio_bytes)
-    best_eval = evaluate_tts_roundtrip(
+    raw_bonus = plan.voice_profile.get("padding_bonus")
+    initial_bonus = float(raw_bonus) if isinstance(raw_bonus, (int, float)) else None
+    initial_tts = client.synthesize(tts_input, padding_bonus=initial_bonus)
+    initial_stt = client.transcribe(initial_tts.audio_bytes)
+    initial_eval = evaluate_tts_roundtrip(
         expected_spoken=plan.spoken_script,
-        stt_transcript=best_stt,
+        stt_transcript=initial_stt,
         expected_entities=plan.critical_entities,
     )
 
+    best_tts, best_stt, best_eval = initial_tts, initial_stt, initial_eval
     retried = False
-    if best_eval.needs_retry and max_retries > 0 and best_eval.failed_entities:
+    selected_attempt = "initial"
+    retry_session_id: str | None = None
+    retry_eval: EvaluationResult | None = None
+
+    if initial_eval.needs_retry and max_retries > 0 and initial_eval.failed_entities:
         retried = True
-        # Emphasize failed entities with clean commas + mild padding_bonus
         retry_text = tts_input
-        for ent in best_eval.failed_entities:
+        for ent in initial_eval.failed_entities:
             retry_text = retry_text.replace(ent, f", {ent}, ")
         retry_tts = client.synthesize(retry_text, padding_bonus=0.4)
         retry_stt = client.transcribe(retry_tts.audio_bytes)
@@ -190,13 +218,41 @@ def synthesize_with_retry(
             stt_transcript=retry_stt,
             expected_entities=plan.critical_entities,
         )
+        retry_session_id = retry_tts.session_id
         if (retry_eval.entity_preservation, -retry_eval.normalized_wer) > (
-            best_eval.entity_preservation,
-            -best_eval.normalized_wer,
+            initial_eval.entity_preservation,
+            -initial_eval.normalized_wer,
         ):
             best_tts, best_stt, best_eval = retry_tts, retry_stt, retry_eval
+            selected_attempt = "retry"
 
-    return best_tts, best_stt, best_eval, retried
+    return RetrySynthesisOutcome(
+        tts=best_tts,
+        stt=best_stt,
+        eval_result=best_eval,
+        retried=retried,
+        selected_attempt=selected_attempt,
+        initial_session_id=initial_tts.session_id,
+        initial_eval=initial_eval,
+        retry_session_id=retry_session_id,
+        retry_eval=retry_eval,
+    )
+
+
+def synthesize_with_retry(
+    plan: SpeechPlan,
+    client: GradiumClientWrapper,
+    use_tts_script: bool = True,
+    max_retries: int = 1,
+) -> tuple[TTSResponse, str, EvaluationResult, bool]:
+    """Synthesize enhanced audio and run closed-loop ASR verification with self-correction retry."""
+    outcome = synthesize_with_retry_detailed(
+        plan=plan,
+        client=client,
+        use_tts_script=use_tts_script,
+        max_retries=max_retries,
+    )
+    return outcome.tts, outcome.stt, outcome.eval_result, outcome.retried
 
 
 def run_ab_benchmark(
